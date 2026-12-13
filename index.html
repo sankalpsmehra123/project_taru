@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taru (तरु) — Everyday things, made from what grows.</title>
+  <meta
+    name="description"
+    content="Taru makes everyday objects for the Indian home from bamboo, neem, cork and coconut. Pre-launch preview and Pre-Launch Poll."
+  />
+  <link rel="icon" type="image/svg+xml" href="Website%20Data/Taru-Brand-Kit/01-Logos/Seal/taru-seal-forest.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="home">
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Brand announcements">
+    <p class="announcement-bar__text" id="announcement-text"></p>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <!-- 1. Full-Bleed Editorial Hero Video Banner -->
+    <section class="hero" aria-label="Taru pre-launch film">
+      <video
+        class="hero__media"
+        id="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+      >
+        <source id="hero-video-source" src="Website%20Data/Website%20Videos/TARU.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__brass-frame" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero__content">
+          <span class="eyebrow hero__eyebrow" id="hero-eyebrow"></span>
+          <h1 class="hero__title" id="hero-title"></h1>
+          <p class="hero__subtitle" id="hero-subtitle"></p>
+          <div class="hero__actions">
+            <a class="btn btn--rice" id="hero-primary-cta" href="shop.html">Preview collection</a>
+            <a class="btn btn--outline-light" id="hero-secondary-cta" href="#interest-poll">Pre-Launch Poll</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Curated Categories Preview -->
+    <section class="section" id="collections">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">01 · COLLECTION PREVIEW</span>
+            <h2 class="heading-display section-header__title">Everyday objects, by room</h2>
+          </div>
+          <a class="section-header__link" href="shop.html">View all objects</a>
+        </div>
+        <div class="collections-grid" id="collections-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Signature Showcase (Display Only — No Buy Option) -->
+    <section class="section section--paper" id="signatures">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">02 · PRE-LAUNCH SHOWCASE</span>
+            <h2 class="heading-display section-header__title">The first objects</h2>
+          </div>
+          <a class="section-header__link" href="shop.html">Full preview</a>
+        </div>
+        <div class="product-grid" id="signatures-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Brand Philosophy / Materiality Split Feature -->
+    <section class="section">
+      <div class="container">
+        <div class="editorial-split" id="editorial-feature"></div>
+      </div>
+    </section>
+
+    <!-- 5. Brand Principles Strip -->
+    <section class="section" style="padding-block: 0;">
+      <div class="container">
+        <div class="pillars-grid" id="value-pillars"></div>
+      </div>
+    </section>
+
+    <!-- 6. Pre-Launch Poll -->
+    <section class="section section--paper" id="interest-poll">
+      <div class="container">
+        <div class="poll-shell" id="poll-shell"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Column Forest Footer with Brass Hairline -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- Shared Mobile Menu, Search Overlay & 3-Second Pre-Launch Poll Modal -->
+  <div id="shared-overlays"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/poll-adapter.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

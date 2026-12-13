@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Object Preview — Taru (तरु)</title>
+  <link rel="icon" type="image/svg+xml" href="Website%20Data/Taru-Brand-Kit/01-Logos/Seal/taru-seal-forest.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="product">
+  <div class="announcement-bar" role="region" aria-label="Brand announcements">
+    <p class="announcement-bar__text" id="announcement-text"></p>
+  </div>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main class="section" style="padding-top: 2.25rem;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <a href="shop.html">Collection</a>
+        <span>/</span>
+        <span id="pdp-breadcrumb-name">Object</span>
+      </nav>
+
+      <div class="pdp-layout" id="pdp-container"></div>
+
+      <section class="section section--bordered" style="margin-top: 4rem; padding-bottom: 0;">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">MORE FROM THE DEBUT BATCH</span>
+            <h2 class="heading-display section-header__title">Other objects in preview</h2>
+          </div>
+          <a class="section-header__link" href="shop.html">View all</a>
+        </div>
+        <div class="product-grid" id="related-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <div id="shared-overlays"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/poll-adapter.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection Preview — Taru (तरु)</title>
+  <link rel="icon" type="image/svg+xml" href="Website%20Data/Taru-Brand-Kit/01-Logos/Seal/taru-seal-forest.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="shop">
+  <div class="announcement-bar" role="region" aria-label="Brand announcements">
+    <p class="announcement-bar__text" id="announcement-text"></p>
+  </div>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">PRE-LAUNCH PREVIEW · NOT YET ON SALE</span>
+        <h1 class="heading-display page-banner__title" id="shop-page-title">Collection preview</h1>
+        <p class="page-banner__desc" id="shop-page-desc">
+          Bamboo, neem wood, and seasoned hardwood objects for the Indian home. Select “Express interest” on any piece to vote in the Pre-Launch Poll.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1.5rem;" id="collections">
+      <div class="container">
+        <div class="shop-toolbar">
+          <div class="filter-pills" id="category-filters" role="group" aria-label="Filter by collection">
+            <button class="filter-pill is-active" data-category="all">All</button>
+            <button class="filter-pill" data-category="hair-care">Combs &amp; brushes</button>
+            <button class="filter-pill" data-category="oral-care">Oral care</button>
+            <button class="filter-pill" data-category="bath-living">Fine-tooth combs</button>
+            <button class="filter-pill" data-category="signature-sets">Home sets</button>
+          </div>
+
+          <div class="shop-controls">
+            <span class="shop-count" id="shop-count"></span>
+            <label class="sr-only" for="sort-select">Sort preview</label>
+            <select class="select-input" id="sort-select">
+              <option value="featured">Sort: Featured</option>
+              <option value="alpha-asc">Alphabetical: A – Z</option>
+              <option value="alpha-desc">Alphabetical: Z – A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="shop-product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container" style="text-align:center;max-width:640px;">
+        <span class="eyebrow">PRE-LAUNCH POLL</span>
+        <h2 class="heading-display section-header__title" style="margin-bottom:0.85rem;">Tell us what you would keep</h2>
+        <p style="color:var(--color-ink-muted);margin-bottom:1.75rem;">
+          Select the objects you are interested in and share what price feels fair before our first batch opens.
+        </p>
+        <button type="button" class="btn btn--primary" data-open-poll-modal>Open Pre-Launch Poll</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <div id="shared-overlays"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/poll-adapter.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+/* ==========================================================================
+   TARU (तरु) — OFFICIAL BRAND DESIGN TOKENS
+   Derived directly from Taru-Brand-Kit/03-Colours/taru-tokens.css
+   and Project Taru — Guidelines.pdf (v1.0).
+   ========================================================================== */
+
+:root {
+  /* --- Official Taru Colour Palette --- */
+  --taru-forest: #1E3326;       /* Primary ink: logo, headlines, body text */
+  --taru-rice: #EEE8DA;         /* Main ground: page background & ink on dark */
+  --taru-paper: #F5F1E8;        /* Cards, labels, tags, modals */
+  --taru-brass: #B08D57;        /* Luxury accent: thin rules, foil lines, monogram */
+  --taru-brass-light: #C4A46B;  /* Brass on dark Forest/Bark backgrounds */
+  --taru-bark: #4A3426;         /* Secondary dark: wood, engraving tone */
+  --taru-kraft: #A87A4E;        /* Warm accents: boxes, sleeves */
+
+  /* --- Semantic Mapping (60% Rice/Paper · 25% Forest · 10% Kraft/Bark · 5% Brass) --- */
+  --color-bg: var(--taru-rice);
+  --color-surface: var(--taru-paper);
+  --color-surface-alt: #E6DFCE;
+  --color-ink: var(--taru-forest);
+  --color-ink-muted: #4C5B50;
+  --color-border: rgba(30, 51, 38, 0.14);
+  --color-border-brass: rgba(176, 141, 87, 0.55);
+  --color-accent: var(--taru-forest);
+  --color-accent-hover: #15241B;
+  --color-accent-ink: var(--taru-rice);
+  --color-badge-sale: #8B3A2B;
+  --color-success: var(--taru-forest);
+
+  /* --- Typography (Guidelines Section 07) --- */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-hindi: 'Tiro Devanagari Hindi', Georgia, serif;
+  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* --- Type Scale --- */
+  --text-xs: 0.75rem;     /* 12px — always Jost, never Cormorant below 14px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.375rem;    /* 22px */
+  --text-2xl: 1.875rem;   /* 30px */
+  --text-3xl: 2.5rem;     /* 40px */
+  --text-hero: clamp(2.5rem, 5vw, 4.25rem);
+
+  /* --- Layout & Spacing --- */
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 3.2vw, 3.25rem);
+  --section-py: clamp(3.5rem, 6vw, 6.25rem);
+  --header-height: 78px;
+  --announcement-height: 36px;
+
+  /* --- Radii & Shadows --- */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+  --shadow-drawer: -12px 0 40px rgba(30, 51, 38, 0.16);
+  --shadow-modal: 0 24px 64px rgba(30, 51, 38, 0.22);
+
+  /* --- Motion --- */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 650ms;
+}

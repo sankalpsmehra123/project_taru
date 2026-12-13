@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who We Are — Taru (तरु)</title>
+  <link rel="icon" type="image/svg+xml" href="Website%20Data/Taru-Brand-Kit/01-Logos/Seal/taru-seal-forest.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="about">
+  <div class="announcement-bar" role="region" aria-label="Brand announcements">
+    <p class="announcement-bar__text" id="announcement-text"></p>
+  </div>
+
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">01 — WHO WE ARE</span>
+        <h1 class="heading-display page-banner__title">Everyday things, made from what grows.</h1>
+        <p class="page-banner__desc">
+          <span class="hindi-inline">तरु</span> is the Sanskrit word for tree. Everything we offer either grew, or came from something that did.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="editorial-split" id="about-editorial"></div>
+      </div>
+    </section>
+
+    <!-- Brand Guidelines 4-Box Grid (Mission, Promise, Personality, Packaging) -->
+    <section class="section section--paper">
+      <div class="container">
+        <div class="guidelines-cards">
+          <div class="guide-card">
+            <span class="eyebrow">MISSION</span>
+            <p class="guide-card__lead">Replace the plastic in everyday life with natural objects good enough to keep for years.</p>
+          </div>
+          <div class="guide-card guide-card--forest">
+            <span class="eyebrow">PROMISE</span>
+            <p class="guide-card__lead">Made from what grows. Made to last.</p>
+          </div>
+          <div class="guide-card">
+            <span class="eyebrow">THE MARK</span>
+            <p class="guide-card__copy">A banyan, India’s national tree, framed inside a jharokha window — cut into the canopy like a woodblock.</p>
+          </div>
+          <div class="guide-card">
+            <span class="eyebrow">PACKAGING</span>
+            <p class="guide-card__copy">Paper, kraft, brass foil, and wax. Rigid boxes, kraft bands, and round paper stickers — nothing plastic.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="checkout-grid">
+          <div>
+            <span class="eyebrow">STUDIO &amp; CLIENT CARE</span>
+            <h2 class="heading-display section-header__title" style="margin-bottom: 1rem;">Write to us</h2>
+            <p style="color: var(--color-ink-muted); max-width: 460px; margin-bottom: 2rem;">
+              For questions about our upcoming collection, gifting boxes, or wholesale inquiries, leave a note below.
+            </p>
+            <div id="contact-details" style="display: grid; gap: 0.9rem; font-size: var(--text-sm);"></div>
+          </div>
+
+          <div class="checkout-card">
+            <h3 class="heading-display checkout-card__title">Send a note</h3>
+            <form id="contact-form" class="form-grid">
+              <div class="form-field">
+                <label for="contact-name">Your name</label>
+                <input id="contact-name" type="text" required placeholder="Full name" />
+              </div>
+              <div class="form-field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-field form-field--full">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="4" required placeholder="Collection question, gifting, or retail inquiry..."></textarea>
+              </div>
+              <div class="form-field form-field--full">
+                <button class="btn btn--primary" type="submit">Send note</button>
+                <p class="form-feedback" id="contact-feedback"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <div id="shared-overlays"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/poll-adapter.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
