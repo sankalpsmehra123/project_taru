@@ -51,68 +51,16 @@ window.TARU_CONFIG = {
     imageAlt: "Taru bamboo and neem wood everyday essentials"
   },
 
-  collections: [
-    {
-      id: "hair-care",
-      title: "Combs & brushes",
-      subtitle: "Neem wood combs and laminated bamboo paddles",
-      image: "website-data/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (1).png",
-      href: "shop.html?category=hair-care"
-    },
-    {
-      id: "oral-care",
-      title: "Oral care",
-      subtitle: "Bamboo toothbrushes with soft charcoal bristles",
-      image: "website-data/images/toothbrush/Gemini_Generated_Image_6850le6850le6850 (2).png",
-      href: "shop.html?category=oral-care"
-    },
-    {
-      id: "bath-living",
-      title: "Fine-tooth combs",
-      subtitle: "Dual-wood styling combs with engraved seal",
-      image: "website-data/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (3).png",
-      href: "shop.html?category=bath-living"
-    },
-    {
-      id: "signature-sets",
-      title: "Home sets",
-      subtitle: "Everyday objects gathered in paper and kraft",
-      image: "website-data/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup (3).png",
-      href: "shop.html?category=signature-sets"
-    }
-  ],
-
   editorialFeature: {
-    eyebrow: "01 — WHO WE ARE",
+    eyebrow: "02 — MATERIAL & PURPOSE",
     title: "Made from what grows. Made to last.",
     paragraphs: [
       "Taru makes the everyday objects of an Indian home — combs, brushes, bottles, bowls, candles, stationery — from bamboo, neem, cork, coconut and other natural materials, so the plastic versions can quietly leave the house.",
       "तरु is the Sanskrit word for tree. Everything we offer either grew, or came from something that did. We don’t lecture. We make good objects, price them fairly, and let the material do the talking."
     ],
-    quote: "Quiet. Earthy. Made to last.",
-    cta: { label: "Read our story", href: "about.html" },
     image: "website-data/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (1).png",
     imageAlt: "Close-up of engraved Taru seal on natural wood grain"
   },
-
-  valuePillars: [
-    {
-      title: "Material first",
-      detail: "Bamboo, neem wood, cork, and seasoned hardwood with honest finishes."
-    },
-    {
-      title: "Built to keep",
-      detail: "Everyday objects shaped to last for years rather than weeks."
-    },
-    {
-      title: "Paper and kraft",
-      detail: "Wrapped in uncoated paper, kraft bands, and wax seals — no plastic tape."
-    },
-    {
-      title: "Priced fairly",
-      detail: "Share your thoughts in our Pre-Launch Poll before our first batch opens."
-    }
-  ],
 
   poll: {
     eyebrow: "PRE-LAUNCH POLL",

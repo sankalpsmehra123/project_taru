@@ -656,63 +656,10 @@
       heroSecondary.href = hero.secondaryCta.href;
     }
 
-    const colGrid = document.getElementById("collections-grid");
-    if (colGrid) {
-      colGrid.innerHTML = (cfg.collections || [])
-        .map(
-          (col) => `
-        <a class="collection-card" href="${escapeHtml(col.href)}">
-          <img class="collection-card__img" src="${safeImageSrc(col.image)}" alt="${escapeHtml(col.title)}" loading="lazy" />
-          <div class="collection-card__overlay">
-            <h3 class="collection-card__title">${escapeHtml(col.title)}</h3>
-            <p class="collection-card__subtitle">${escapeHtml(col.subtitle)}</p>
-          </div>
-        </a>
-      `
-        )
-        .join("");
-    }
-
     const sigGrid = document.getElementById("signatures-grid");
     if (sigGrid) {
       const sigProducts = Store.getProducts().filter((p) => p.isSignature).slice(0, 4);
       sigGrid.innerHTML = sigProducts.map(createProductCardHTML).join("");
-    }
-
-    const edWrap = document.getElementById("editorial-feature");
-    if (edWrap && cfg.editorialFeature) {
-      const ed = cfg.editorialFeature;
-      const quoteHtml = ed.quote
-        ? `<p class="editorial-split__quote">${escapeHtml(ed.quote)}</p>`
-        : "";
-      edWrap.innerHTML = `
-        <div class="editorial-split__media">
-          <img src="${safeImageSrc(ed.image)}" alt="${escapeHtml(ed.imageAlt || "")}" loading="lazy" />
-        </div>
-        <div class="editorial-split__body">
-          <span class="eyebrow">${escapeHtml(ed.eyebrow)}</span>
-          <h2 class="heading-display editorial-split__title">${escapeHtml(ed.title)}</h2>
-          ${(ed.paragraphs || []).map((p) => `<p class="editorial-split__text">${escapeHtml(p)}</p>`).join("")}
-          ${quoteHtml}
-          <a class="btn btn--outline editorial-split__cta" href="${escapeHtml(ed.cta?.href || "about.html")}">
-            ${escapeHtml(ed.cta?.label || "Read our story")}
-          </a>
-        </div>
-      `;
-    }
-
-    const pillarsWrap = document.getElementById("value-pillars");
-    if (pillarsWrap) {
-      pillarsWrap.innerHTML = (cfg.valuePillars || [])
-        .map(
-          (p) => `
-        <div>
-          <h3 class="pillar__title">${escapeHtml(p.title)}</h3>
-          <p class="pillar__detail">${escapeHtml(p.detail)}</p>
-        </div>
-      `
-        )
-        .join("");
     }
 
     renderPollSection();
@@ -778,7 +725,7 @@
     const product = products.find((p) => p.id === id) || products[0];
     if (!product) return;
 
-    document.title = `${product.name} Preview — Project Taru`;
+    document.title = `${product.name} — Taru (तरु)`;
     const crumb = document.getElementById("pdp-breadcrumb-name");
     if (crumb) crumb.textContent = product.name;
 
