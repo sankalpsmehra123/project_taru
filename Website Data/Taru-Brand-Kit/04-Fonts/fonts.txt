@@ -1,0 +1,19 @@
+TARU — TYPEFACES
+================
+All three are Google Fonts under the SIL Open Font License. They are free to use commercially,
+including on packaging, signage, print, and the website.
+
+1. Cormorant Garamond — the voice of the brand
+   Weights: Medium 500 (wordmark, headlines), SemiBold 600 (small caps and labels at small sizes), Medium Italic (accents)
+   Download: https://fonts.google.com/specimen/Cormorant+Garamond
+   The logo wordmark is Cormorant Garamond Medium in capitals, letter-spaced at 0.36 em.
+
+2. Tiro Devanagari Hindi — for तरु and any Hindi copy
+   Weight: Regular 400
+   Download: https://fonts.google.com/specimen/Tiro+Devanagari+Hindi
+
+3. Jost — the quiet sans for small print
+   Weights: Regular 400 (body copy, product details), Medium 500 (uppercase labels, letter-spaced at 0.28 em)
+   Download: https://fonts.google.com/specimen/Jost
+
+To install, open each link, click "Get font", then "Download all". Unzip the file and double-click each .ttf file.

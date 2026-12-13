@@ -1,0 +1,10 @@
+TARU — COLOUR PALETTE
+CMYK values are approximate conversions. Always match to a printed proof.
+
+Forest       #1E3326   RGB 30, 51, 38   CMYK 41, 0, 25, 80   — Primary ink: logo, headlines, body text
+Rice         #EEE8DA   RGB 238, 232, 218   CMYK 0, 3, 8, 7   — Main background
+Paper        #F5F1E8   RGB 245, 241, 232   CMYK 0, 2, 5, 4   — Lighter background for cards and labels
+Brass        #B08D57   RGB 176, 141, 87   CMYK 0, 20, 51, 31   — Luxury accent: foil, rules, monogram (print in gold foil)
+Brass Light  #C4A46B   RGB 196, 164, 107   CMYK 0, 16, 45, 23   — Brass on dark backgrounds
+Bark         #4A3426   RGB 74, 52, 38   CMYK 0, 30, 49, 71   — Secondary dark: wood, engraving tone
+Kraft        #A87A4E   RGB 168, 122, 78   CMYK 0, 27, 54, 34   — Boxes, shipping, warm accents
