@@ -15,10 +15,10 @@ window.TARU_PRODUCTS = [
     badge: "Pre-launch",
     variants: ["Natural neem finish", "Oiled grain finish"],
     images: [
-      "Website Data/Website Images/COMB/Gemini_Generated_Image_8juw7r8juw7r8juw (2).png",
-      "Website Data/Website Images/COMB/Gemini_Generated_Image_8juw7r8juw7r8juw (1).png",
-      "Website Data/Website Images/COMB/Gemini_Generated_Image_8juw7r8juw7r8juw (3).png",
-      "Website Data/Website Images/COMB/Gemini_Generated_Image_8juw7r8juw7r8juw.png"
+      "website-data/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (2).png",
+      "website-data/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (1).png",
+      "website-data/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (3).png",
+      "website-data/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw.png"
     ],
     description:
       "Cut from neem wood and polished by hand. Wide teeth for thick hair, a rounded spine that sits easily in the palm. Engraved with the Taru jharokha seal.",
@@ -39,10 +39,10 @@ window.TARU_PRODUCTS = [
     badge: "Pre-launch",
     variants: ["Full paddle", "Travel size"],
     images: [
-      "Website Data/Website Images/PADDLE COMB/Gemini_Generated_Image_9wupds9wupds9wup.png",
-      "Website Data/Website Images/PADDLE COMB/Gemini_Generated_Image_9wupds9wupds9wup (3).png",
-      "Website Data/Website Images/PADDLE COMB/Gemini_Generated_Image_9wupds9wupds9wup (1).png",
-      "Website Data/Website Images/PADDLE COMB/Gemini_Generated_Image_9wupds9wupds9wup (2).png"
+      "website-data/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup.png",
+      "website-data/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup (3).png",
+      "website-data/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup (1).png",
+      "website-data/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup (2).png"
     ],
     description:
       "Shaped from layered bamboo with rounded wooden pins set in a breathable cushion. Warm in the palm, balanced on the counter, and made to replace plastic hairbrushes.",
@@ -63,10 +63,10 @@ window.TARU_PRODUCTS = [
     badge: "Preview",
     variants: ["Dual-tone wood", "With paper sleeve"],
     images: [
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_esr9cmesr9cmesr9 (2).png",
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_esr9cmesr9cmesr9 (1).png",
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_esr9cmesr9cmesr9 (3).png",
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_esr9cmesr9cmesr9.png"
+      "website-data/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (2).png",
+      "website-data/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (1).png",
+      "website-data/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (3).png",
+      "website-data/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9.png"
     ],
     description:
       "A slim, straight-backed comb pairing darker seasoned spine wood with pale fine-cut teeth. Smooth between the fingers and proportioned for everyday parting.",
@@ -87,10 +87,10 @@ window.TARU_PRODUCTS = [
     badge: "Preview",
     variants: ["Single brush", "Pack of 2", "Family pack of 4"],
     images: [
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_6850le6850le6850 (3).png",
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_6850le6850le6850.png",
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_6850le6850le6850 (2).png",
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_6850le6850le6850 (1).png"
+      "website-data/images/toothbrush/Gemini_Generated_Image_6850le6850le6850 (3).png",
+      "website-data/images/toothbrush/Gemini_Generated_Image_6850le6850le6850.png",
+      "website-data/images/toothbrush/Gemini_Generated_Image_6850le6850le6850 (2).png",
+      "website-data/images/toothbrush/Gemini_Generated_Image_6850le6850le6850 (1).png"
     ],
     description:
       "One less plastic thing in your bathroom. Carved from smooth bamboo with a tapered grip and soft charcoal-infused bristles, packaged in a plain kraft sleeve.",
@@ -111,10 +111,10 @@ window.TARU_PRODUCTS = [
     badge: "Box preview",
     variants: ["Forest gift box", "Kraft shipping sleeve"],
     images: [
-      "Website Data/Website Images/PADDLE COMB/Gemini_Generated_Image_9wupds9wupds9wup (3).png",
-      "Website Data/Website Images/COMB/Gemini_Generated_Image_8juw7r8juw7r8juw (1).png",
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_esr9cmesr9cmesr9 (1).png",
-      "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_6850le6850le6850.png"
+      "website-data/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup (3).png",
+      "website-data/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (1).png",
+      "website-data/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (1).png",
+      "website-data/images/toothbrush/Gemini_Generated_Image_6850le6850le6850.png"
     ],
     description:
       "Made from what grows. Our debut everyday objects gathered in a rigid forest board gift box sealed with brass foil and a wax stamp.",

@@ -12,12 +12,12 @@ window.TARU_CONFIG = {
     logo: {
       mode: "image",
       // Guidelines: Horizontal lockup for website header (min 180px on screen)
-      headerImageUrl: "Website Data/Taru-Brand-Kit/01-Logos/Horizontal/taru-horizontal-forest.svg",
+      headerImageUrl: "website-data/brand-kit/logos/horizontal/taru-horizontal-forest.svg",
       // Guidelines: Primary lockup on Forest footer background
-      footerImageUrl: "Website Data/Taru-Brand-Kit/01-Logos/Primary/taru-primary-rice.svg",
-      monogramUrl: "Website Data/Taru-Brand-Kit/01-Logos/Monogram/taru-monogram-brass.svg",
-      sealUrl: "Website Data/Taru-Brand-Kit/01-Logos/Seal/taru-seal-forest.svg",
-      bilingualWordmarkUrl: "Website Data/Taru-Brand-Kit/01-Logos/Wordmark/taru-wordmark-bilingual-forest.svg",
+      footerImageUrl: "website-data/brand-kit/logos/primary/taru-primary-rice.svg",
+      monogramUrl: "website-data/brand-kit/logos/monogram/taru-monogram-brass.svg",
+      sealUrl: "website-data/brand-kit/logos/seal/taru-seal-forest.svg",
+      bilingualWordmarkUrl: "website-data/brand-kit/logos/wordmark/taru-wordmark-bilingual-forest.svg",
       alt: "Taru — Natural Goods"
     },
     copyright: "© 2026 Taru (तरु). Quiet. Earthy. Made to last."
@@ -46,8 +46,8 @@ window.TARU_CONFIG = {
       "Bamboo, neem, cork and coconut, for the Indian home. Currently in pre-launch preview — explore our first objects and share your pricing thoughts in the Pre-Launch Poll.",
     primaryCta: { label: "Preview collection", href: "shop.html" },
     secondaryCta: { label: "Pre-Launch Poll", href: "index.html#interest-poll" },
-    video: "Website Data/Website Videos/TARU.mp4",
-    posterImage: "Website Data/Website Images/PADDLE COMB/Gemini_Generated_Image_9wupds9wupds9wup (3).png",
+    video: "website-data/videos/TARU.mp4",
+    posterImage: "website-data/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup (3).png",
     imageAlt: "Taru bamboo and neem wood everyday essentials"
   },
 
@@ -56,28 +56,28 @@ window.TARU_CONFIG = {
       id: "hair-care",
       title: "Combs & brushes",
       subtitle: "Neem wood combs and laminated bamboo paddles",
-      image: "Website Data/Website Images/COMB/Gemini_Generated_Image_8juw7r8juw7r8juw (1).png",
+      image: "website-data/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (1).png",
       href: "shop.html?category=hair-care"
     },
     {
       id: "oral-care",
       title: "Oral care",
       subtitle: "Bamboo toothbrushes with soft charcoal bristles",
-      image: "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_6850le6850le6850 (2).png",
+      image: "website-data/images/toothbrush/Gemini_Generated_Image_6850le6850le6850 (2).png",
       href: "shop.html?category=oral-care"
     },
     {
       id: "bath-living",
       title: "Fine-tooth combs",
       subtitle: "Dual-wood styling combs with engraved seal",
-      image: "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_esr9cmesr9cmesr9 (3).png",
+      image: "website-data/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (3).png",
       href: "shop.html?category=bath-living"
     },
     {
       id: "signature-sets",
       title: "Home sets",
       subtitle: "Everyday objects gathered in paper and kraft",
-      image: "Website Data/Website Images/PADDLE COMB/Gemini_Generated_Image_9wupds9wupds9wup (3).png",
+      image: "website-data/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup (3).png",
       href: "shop.html?category=signature-sets"
     }
   ],
@@ -91,7 +91,7 @@ window.TARU_CONFIG = {
     ],
     quote: "Quiet. Earthy. Made to last.",
     cta: { label: "Read our story", href: "about.html" },
-    image: "Website Data/Website Images/TOOTH BRUSH/Gemini_Generated_Image_esr9cmesr9cmesr9 (1).png",
+    image: "website-data/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (1).png",
     imageAlt: "Close-up of engraved Taru seal on natural wood grain"
   },
 

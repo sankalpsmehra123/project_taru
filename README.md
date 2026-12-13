@@ -19,16 +19,16 @@ project_taru/
 │   └── styles.css          # Core responsive layout, cards & Pre-Launch Poll modal/section
 ├── data/
 │   ├── site-config.js      # Brand logos, hero video, guidelines copy & poll price tiers
-│   └── products.js         # Object previews & Website Data/Website Images/ paths
+│   └── products.js         # Object previews & website-data/images/ paths
 ├── js/
 │   ├── store.js            # Pre-launch interest selection persistence
 │   ├── poll-adapter.js     # <- WIRE LIVE FORM / SHEET / PHP ENDPOINT FOR POLL SUBMISSIONS
 │   ├── checkout-adapter.js # Preserved adapter stub for future Razorpay / Stripe launch integration
 │   └── ui.js               # Page controllers, search overlay, 3s Pre-Launch Poll popup
-└── Website Data/
-    ├── Taru-Brand-Kit/     # Official SVG/PNG logos, colours, fonts, social assets
-    ├── Website Images/     # Studio & product photography
-    └── Website Videos/     # Hero video (TARU.mp4)
+└── website-data/
+    ├── brand-kit/          # Official SVG/PNG logos, colours, fonts, social assets
+    ├── images/             # Studio & product photography
+    └── videos/             # Hero video (TARU.mp4)
 ```
 
 ---
@@ -54,7 +54,7 @@ By default, `js/poll-adapter.js` stores responses in `localStorage` for immediat
 
 1. Log into **GoDaddy Hosting -> cPanel -> File Manager** (or FTP/SFTP).
 2. Open `public_html/`.
-3. Upload all project files and folders (`index.html`, `shop.html`, `product.html`, `about.html`, `checkout.html`, `.htaccess`, `css/`, `data/`, `js/`, and `Website Data/`).
+3. Upload all project files and folders (`index.html`, `shop.html`, `product.html`, `about.html`, `checkout.html`, `.htaccess`, `css/`, `data/`, `js/`, and `website-data/`).
 4. Once SSL is active, uncomment the HTTPS redirect lines in `.htaccess`.
 
 ---
