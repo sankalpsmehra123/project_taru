@@ -23,24 +23,11 @@
     min-height: 42rem;
   }
 
-  .df-watermark__text {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    text-align: center;
-    font-family: var(--df-font-serif, 'Cormorant Garamond', Georgia, serif);
-    font-size: clamp(5.4rem, 13.5vw, 19rem);
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    line-height: 1;
-    text-transform: uppercase;
-    color: rgba(var(--color-foreground), {{ section.settings.watermark_opacity | divided_by: 100.0 }});
-    white-space: nowrap;
-    user-select: none;
-    pointer-events: none;
-    z-index: 0;
+  .df-watermark__logo {
+    display: block;
+    width: 22rem;
+    height: auto;
+    margin: 0 auto 4.8rem;
   }
 
   .df-watermark__media {
@@ -69,7 +56,7 @@
   }
 
   .df-watermark__heading {
-    font-family: var(--df-font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-family: var(--df-font-display, 'Quicksand', 'Anek Devanagari', sans-serif);
     font-size: clamp(2rem, 2.5vw, 2.8rem);
     font-weight: 400;
     line-height: 1.35;
@@ -78,7 +65,7 @@
 
   .df-watermark__link {
     display: inline-block;
-    font-family: var(--df-font-sans, 'Jost', sans-serif);
+    font-family: var(--df-font-sans, 'Jost', 'Anek Devanagari', sans-serif);
     font-size: 1.1rem;
     font-weight: 500;
     letter-spacing: 0.16em;
@@ -97,10 +84,15 @@
 
 <section class="color-{{ section.settings.color_scheme }} gradient df-watermark-{{ section.id }}">
   <div class="page-width df-watermark__inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {%- if section.settings.watermark_text != blank -%}
-      <div class="df-watermark__text" aria-hidden="true">
-        {{ section.settings.watermark_text | escape }}
-      </div>
+    {%- if section.settings.show_wordmark -%}
+      <img
+        class="df-watermark__logo"
+        src="{{ 'taru-wordmark-forest.svg' | asset_url }}"
+        alt="{{ shop.name | escape }}"
+        width="220"
+        height="70"
+        loading="lazy"
+      >
     {%- endif -%}
 
     {%- if section.settings.image != blank -%}
@@ -146,20 +138,10 @@
   },
   "settings": [
     {
-      "type": "text",
-      "id": "watermark_text",
-      "label": "Watermark text",
-      "default": "TARU"
-    },
-    {
-      "type": "range",
-      "id": "watermark_opacity",
-      "min": 3,
-      "max": 25,
-      "step": 1,
-      "unit": "%",
-      "label": "Watermark opacity",
-      "default": 7
+      "type": "checkbox",
+      "id": "show_wordmark",
+      "label": "Show Taru wordmark",
+      "default": true
     },
     {
       "type": "image_picker",

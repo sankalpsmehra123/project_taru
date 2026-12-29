@@ -103,6 +103,17 @@
     {%- endunless -%}
 
     {{ 'template-giftcard.css' | asset_url | stylesheet_tag }}
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600&family=Jost:wght@400;500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --font-heading-family: 'Quicksand', 'Anek Devanagari', sans-serif;
+        --font-heading-style: normal;
+        --font-heading-weight: 600;
+        --font-body-family: 'Jost', 'Anek Devanagari', sans-serif;
+      }
+      body { font-family: var(--font-body-family); }
+      h1, h2, h3 { font-family: var(--font-heading-family); }
+    </style>
   </head>
 
   <body class="gradient gift-card">
@@ -143,7 +154,7 @@
           >
         {%- endif %}
       </div>
-      <h2>{{ shop.name }}</h2>
+      <h2><img src="{{ 'taru-horizontal-forest.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="190" height="68" style="max-width: 100%; height: auto;"></h2>
       <div class="gift-card__text-wrapper">
         <p class="gift-card__text">{{ 'gift_cards.issued.how_to_use_gift_card' | t }}</p>
       </div>

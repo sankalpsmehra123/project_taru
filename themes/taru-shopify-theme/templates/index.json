@@ -172,7 +172,7 @@
       "settings": {
         "collection": "all",
         "products_to_show": 8,
-        "title": "The Debut Objects",
+        "title": "The debut objects",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
@@ -198,8 +198,7 @@
     "brand_watermark": {
       "type": "brand-watermark",
       "settings": {
-        "watermark_text": "TARU",
-        "watermark_opacity": 14,
+        "show_wordmark": true,
         "heading": "Quiet. Earthy. Made to last.",
         "link_label": "WHO WE ARE",
         "link_url": "shopify://pages/about",

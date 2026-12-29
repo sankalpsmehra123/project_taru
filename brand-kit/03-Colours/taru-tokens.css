@@ -1,0 +1,12 @@
+:root {
+  --taru-forest: #1E3326;
+  --taru-rice: #EEE8DA;
+  --taru-paper: #F5F1E8;
+  --taru-brass: #B08D57;
+  --taru-brass-light: #C4A46B;
+  --taru-bark: #4A3426;
+  --taru-kraft: #A87A4E;
+  --taru-font-display: 'Quicksand', 'Nunito', 'Varela Round', sans-serif;
+  --taru-font-body: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+  --taru-font-hindi: 'Anek Devanagari', 'Noto Sans Devanagari', sans-serif;
+}

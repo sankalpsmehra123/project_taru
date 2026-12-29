@@ -1,0 +1,19 @@
+TARU · FONTS (v2)
+
+The word "taru" in the logo is drawn lettering, not a font. Never type it out in any font:
+always use the logo files in 01-Logos.
+
+HEADLINES: Quicksand (Medium 500, SemiBold 600, Bold 700)
+  Soft and rounded, to echo the logo. Sentence case. No italics (Quicksand has none).
+  https://fonts.google.com/specimen/Quicksand
+
+BODY, LABELS, PRICES, SMALL PRINT: Jost (Regular 400, Medium 500)
+  https://fonts.google.com/specimen/Jost
+
+HINDI: Anek Devanagari (Regular 400, Medium 500, SemiBold 600), for तरु and every Hindi line.
+  Medium 500 for तरु and Hindi headlines, Regular 400 for Hindi body text.
+  Set Hindi at the same size as the English beside it.
+  https://fonts.google.com/specimen/Anek+Devanagari
+
+All three are free under the SIL Open Font License, for print and web.
+Quicksand and Jost are also built into Canva.

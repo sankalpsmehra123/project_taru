@@ -7,17 +7,17 @@
   --df-bg-ecru: #F5F1E8;
   --df-bg-champagne: #F5F1E8;
   --df-text-primary: #1E3326;
-  --df-text-muted: #4C5B50;
+  --df-text-muted: #1E3326;
   --df-accent-bronze: #B08D57;
   --df-border-hairline: rgba(30, 51, 38, 0.14);
   --df-border-strong: rgba(30, 51, 38, 0.85);
-  --df-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --df-font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --df-font-display: 'Quicksand', 'Anek Devanagari', sans-serif;
+  --df-font-sans: 'Jost', 'Anek Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Override Taste font variables */
-  --font-heading-family: var(--df-font-serif);
+  --font-heading-family: var(--df-font-display);
   --font-body-family: var(--df-font-sans);
-  --font-heading-weight: 400;
+  --font-heading-weight: 600;
   --font-body-weight: 400;
 }
 
@@ -32,7 +32,7 @@ body {
 }
 
 h1, h2, h3, .h0, .h1, .h2, .h3, .df-serif {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-weight: 400;
   letter-spacing: 0.01em;
 }
@@ -72,7 +72,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .df-serif {
 }
 
 .button--primary:hover:not([disabled]) {
-  background-color: #15241B;
+  background-color: #4A3426;
 }
 
 .button--secondary {
@@ -170,7 +170,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3, .df-serif {
 }
 
 .df-header .header__heading-link .h2 {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: 2.3rem;
   font-weight: 400;
   letter-spacing: 0.16em;
@@ -376,13 +376,6 @@ body:has(.section-header.menu-open, header-drawer details[open]) .announcement-b
   display: block;
 }
 
-.df-serif-wordmark {
-  font-family: var(--df-font-serif);
-  font-size: 2rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .df-menu-drawer__close {
   position: absolute;
   right: 1.6rem;
@@ -560,7 +553,7 @@ body cart-drawer .drawer__header {
 }
 
 body cart-drawer .drawer__heading {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: 2.2rem;
   font-weight: 400;
   margin: 0;
@@ -584,7 +577,7 @@ body cart-drawer .cart-item__media {
 }
 
 body cart-drawer .cart-item__name {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: 1.5rem;
   font-weight: 400;
   color: #1E3326;
@@ -647,13 +640,13 @@ body .product-card-wrapper .card__information {
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--df-accent-bronze);
+  color: var(--df-text-primary);
   margin-bottom: 0.4rem;
   line-height: 1.3;
 }
 
 .product-card-wrapper .card__heading {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: 1.55rem;
   font-weight: 400;
   line-height: 1.35;
@@ -691,7 +684,7 @@ body .product-card-wrapper .card__information {
 
 /* Featured Collection Section Title & View All */
 .collection__title .title {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: 2.8rem;
   font-weight: 400;
   text-align: center;
@@ -715,7 +708,7 @@ body .product-card-wrapper .card__information {
 
 /* Rich Text Editorial Section */
 .rich-text__heading {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-weight: 400;
   letter-spacing: 0.02em;
 }
@@ -856,7 +849,7 @@ body .mobile-facets__close {
 }
 
 body .mobile-facets__heading {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: 2.2rem;
   font-weight: 400;
 }
@@ -933,7 +926,7 @@ body .mobile-facets__footer.df-facets-footer > * {
 
 .product__title h1,
 .product__title .h1 {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: clamp(2.4rem, 3vw, 3.2rem);
   font-weight: 400;
   line-height: 1.25;
@@ -1089,7 +1082,7 @@ body .product-form__input--dropdown .select__select {
 
 body .product-form__submit {
   background-color: #1E3326 !important;
-  color: #ffffff !important;
+  color: #EEE8DA !important;
   border: 1px solid #1E3326 !important;
   height: 5rem;
   font-size: 1.2rem;
@@ -1099,7 +1092,7 @@ body .product-form__submit {
 }
 
 body .product-form__submit:hover:not([disabled]) {
-  background-color: #15241B !important;
+  background-color: #4A3426 !important;
 }
 
 /* PDP Description & + / - Accordions */
@@ -1107,7 +1100,7 @@ body .product__info-container .product__description {
   font-family: var(--df-font-sans);
   font-size: 1.4rem;
   line-height: 1.7;
-  color: #15241B;
+  color: #4A3426;
   margin: 2rem 0;
 }
 
@@ -1338,7 +1331,7 @@ body .product-popup-modal__content .df-size-chart__table {
 }
 
 .df-sticky-bar__title {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: 1.7rem;
   color: #1E3326;
 }
@@ -1406,7 +1399,7 @@ body .product-popup-modal__content .df-size-chart__table {
    ========================================================================== */
 
 .newsletter__wrapper h2 {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: clamp(2.4rem, 3vw, 3.2rem);
   font-weight: 400;
 }
@@ -1455,7 +1448,7 @@ body .df-footer {
 }
 
 .df-footer__statement-text {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: clamp(2.2rem, 2.8vw, 3rem);
   font-weight: 400;
   margin: 0;
@@ -1561,7 +1554,7 @@ cart-notification {
 }
 
 .cart-notification__heading {
-  font-family: var(--df-font-sans, 'Jost', sans-serif);
+  font-family: var(--df-font-sans, 'Jost', 'Anek Devanagari', sans-serif);
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -1587,7 +1580,7 @@ cart-notification {
 }
 
 .cart-notification-product__name {
-  font-family: var(--df-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-family: var(--df-font-display, 'Quicksand', 'Anek Devanagari', sans-serif);
   font-size: 1.7rem;
   font-weight: 500;
   line-height: 1.3;
@@ -1595,14 +1588,14 @@ cart-notification {
 }
 
 .cart-notification-product dl .product-option {
-  font-family: var(--df-font-sans, 'Jost', sans-serif);
+  font-family: var(--df-font-sans, 'Jost', 'Anek Devanagari', sans-serif);
   font-size: 1.25rem;
-  color: #4C5B50;
+  color: #1E3326;
   margin-top: 0.3rem;
 }
 
 .cart-notification__links .button--secondary {
-  font-family: var(--df-font-sans, 'Jost', sans-serif);
+  font-family: var(--df-font-sans, 'Jost', 'Anek Devanagari', sans-serif);
   font-size: 1.15rem;
   letter-spacing: 0.16em;
   font-weight: 500;
@@ -1619,7 +1612,7 @@ cart-notification {
 }
 
 .cart-notification__links .button--primary {
-  font-family: var(--df-font-sans, 'Jost', sans-serif);
+  font-family: var(--df-font-sans, 'Jost', 'Anek Devanagari', sans-serif);
   font-size: 1.15rem;
   letter-spacing: 0.16em;
   font-weight: 500;
@@ -1635,9 +1628,9 @@ cart-notification {
 }
 
 .cart-notification__links .button-label {
-  font-family: var(--df-font-sans, 'Jost', sans-serif);
+  font-family: var(--df-font-sans, 'Jost', 'Anek Devanagari', sans-serif);
   font-size: 1.2rem;
-  color: #4C5B50;
+  color: #1E3326;
   text-decoration: underline;
   text-underline-offset: 3px;
   margin-top: 1.4rem;
@@ -1795,7 +1788,7 @@ pickup-availability-drawer[open] {
 
 .df-mega-menu__promo-title {
   display: block;
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: 1.7rem;
   font-weight: 400;
   margin-bottom: 0.4rem;
@@ -1938,7 +1931,7 @@ pickup-availability-drawer[open] {
 }
 
 .df-discount-marquee__highlight {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: 1.55rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -2088,7 +2081,7 @@ a.df-tier-banner__cell:hover {
 }
 
 .df-tier-banner__value {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: clamp(2.8rem, 4.4vw, 4.8rem);
   font-weight: 400;
   line-height: 0.95;
@@ -2098,7 +2091,7 @@ a.df-tier-banner__cell:hover {
 }
 
 .df-tier-banner__suffix {
-  font-family: var(--df-font-serif);
+  font-family: var(--df-font-display);
   font-size: clamp(1.3rem, 1.8vw, 2rem);
   font-weight: 400;
   line-height: 1.1;

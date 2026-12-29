@@ -38,7 +38,7 @@
               | image_tag: class: 'df-menu-drawer__logo-img', alt: shop.name, loading: 'lazy'
             }}
           {%- else -%}
-            <span class="h2 df-serif-wordmark">{{ shop.name }}</span>
+            <img src="{{ 'taru-wordmark-forest.svg' | asset_url }}" class="df-menu-drawer__logo-img" alt="{{ shop.name | escape }}" width="88" height="28">
           {%- endif -%}
         </a>
         <button
