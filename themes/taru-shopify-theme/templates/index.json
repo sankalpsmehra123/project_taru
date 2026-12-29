@@ -1,0 +1,292 @@
+{
+  "sections": {
+    "editorial_hero_main": {
+      "type": "editorial-hero",
+      "settings": {
+        "enable_video_looping": true,
+        "height": "full",
+        "overlay_opacity": 35,
+        "content_position": "bottom",
+        "text_color": "#EEE8DA",
+        "eyebrow": "तरु · NATURAL GOODS · MADE IN INDIA",
+        "heading": "Everyday things, made from what grows.",
+        "link_label": "EXPLORE OBJECTS",
+        "link_url": "shopify://collections/all",
+        "link_2_label": "WHO WE ARE",
+        "link_2_url": "shopify://pages/about",
+        "link_3_label": "",
+        "link_3_url": "",
+        "link_4_label": "",
+        "link_4_url": ""
+      }
+    },
+    "editorial_statement": {
+      "type": "rich-text",
+      "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "BAMBOO · NEEM · CORK · COCONUT",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "small"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Made from what grows. Made to last.",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>तरु is the Sanskrit word for tree. Everything we offer either grew, or came from something that did. We make good objects, price them fairly, and let the material do the talking.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "PREVIEW COLLECTION",
+            "button_link": "shopify://collections/all",
+            "button_style_secondary": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "caption",
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 64,
+        "padding_bottom": 56
+      }
+    },
+    "editorial_dual_banner": {
+      "type": "editorial-dual-banner",
+      "blocks": {
+        "combs_panel": {
+          "type": "banner_panel",
+          "settings": {
+            "eyebrow": "NEEM & BAMBOO",
+            "heading": "Combs and brushes",
+            "description": "Cut from neem wood and layered bamboo, polished by hand to stay on your shelf for years.",
+            "link_label": "VIEW COLLECTION",
+            "link_url": "shopify://collections/all",
+            "secondary_link_label": "",
+            "secondary_link_url": ""
+          }
+        },
+        "home_panel": {
+          "type": "banner_panel",
+          "settings": {
+            "eyebrow": "ORAL & BATH",
+            "heading": "Daily home rituals",
+            "description": "One less plastic thing in your bathroom — carved bamboo brushes and natural home sets.",
+            "link_label": "VIEW COLLECTION",
+            "link_url": "shopify://collections/all",
+            "secondary_link_label": "",
+            "secondary_link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "combs_panel",
+        "home_panel"
+      ],
+      "settings": {
+        "full_width": true,
+        "gap": 0,
+        "aspect_ratio": "5 / 6",
+        "enable_autoplay": false,
+        "autoplay_interval": 3500,
+        "transition_style": "slide",
+        "show_dots": true,
+        "pause_on_hover": true,
+        "overlay_opacity": 75,
+        "text_color": "#1E3326",
+        "color_scheme": "scheme-6",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "editorial_split_grid": {
+      "type": "editorial-split-grid",
+      "blocks": {
+        "object_1": {
+          "type": "editorial_column",
+          "settings": {
+            "title": "Neem wood wide-tooth comb",
+            "text": "<p>Cut from neem wood and polished by hand. Wide teeth for thick hair, a rounded spine that sits easily in the palm.</p>",
+            "link_label": "EXPLORE OBJECT",
+            "link": "shopify://collections/all"
+          }
+        },
+        "object_2": {
+          "type": "editorial_column",
+          "settings": {
+            "title": "Bamboo paddle brush",
+            "text": "<p>Layered bamboo handle and rounded pins set in a breathable cushion, shaped for everyday care.</p>",
+            "link_label": "EXPLORE OBJECT",
+            "link": "shopify://collections/all"
+          }
+        },
+        "object_3": {
+          "type": "editorial_column",
+          "settings": {
+            "title": "Bamboo toothbrush",
+            "text": "<p>Tapered bamboo handle paired with soft charcoal bristles, packaged in uncoated paper and kraft.</p>",
+            "link_label": "EXPLORE OBJECT",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "object_1",
+        "object_2",
+        "object_3"
+      ],
+      "settings": {
+        "eyebrow": "FIRST OBJECTS",
+        "heading": "Material first, nothing cute",
+        "columns": "3",
+        "columns_mobile": "2",
+        "image_ratio": "4 / 5",
+        "text_alignment": "left",
+        "color_scheme": "scheme-6",
+        "padding_top": 64,
+        "padding_bottom": 48
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "products_to_show": 8,
+        "title": "The Debut Objects",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": true,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "link",
+        "color_scheme": "scheme-6",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    },
+    "brand_watermark": {
+      "type": "brand-watermark",
+      "settings": {
+        "watermark_text": "TARU",
+        "watermark_opacity": 14,
+        "heading": "Quiet. Earthy. Made to last.",
+        "link_label": "WHO WE ARE",
+        "link_url": "shopify://pages/about",
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Join the early note",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Leave your email to hear when our first small batch opens.</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email_form"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "show_first_name": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "value_pillars": {
+      "type": "value-pillars",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Material first",
+            "text": "Bamboo, neem wood, cork and coconut with honest finishes."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Made in India",
+            "text": "Everyday objects good enough to keep for years."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "title": "Paper and kraft",
+            "text": "Uncoated paper boxes, kraft bands, and wax seals — nothing plastic."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 44,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "editorial_hero_main",
+    "editorial_statement",
+    "editorial_dual_banner",
+    "editorial_split_grid",
+    "featured_collection",
+    "brand_watermark",
+    "newsletter",
+    "value_pillars"
+  ]
+}

@@ -1,0 +1,186 @@
+{%- style -%}
+  .df-subnav-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  @media screen and (min-width: 750px) {
+    .df-subnav-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .df-subnav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: {{ section.settings.alignment }};
+    gap: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.2rem;
+  }
+
+  .df-subnav__inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media screen and (min-width: 990px) {
+    .df-subnav__inner {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+  }
+
+  .df-subnav__label {
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #767676;
+    white-space: nowrap;
+    margin-right: 0.6rem;
+  }
+
+  .df-subnav__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgb(var(--color-foreground));
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .df-subnav__pill:hover,
+  .df-subnav__pill.is-active {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+  }
+{%- endstyle -%}
+
+<nav
+  class="df-subnav df-subnav-{{ section.id }} color-{{ section.settings.color_scheme }} gradient"
+  aria-label="{{ section.settings.label | default: 'Category navigation' | escape }}"
+>
+  <div class="page-width">
+    <div class="df-subnav__inner">
+      {%- if section.settings.label != blank -%}
+        <span class="df-subnav__label">{{ section.settings.label | escape }}</span>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.title != blank -%}
+          {%- assign is_current = false -%}
+          {%- if block.settings.url != blank and request.path == block.settings.url -%}
+            {%- assign is_current = true -%}
+          {%- endif -%}
+          <a
+            {% if block.settings.url != blank %}
+              href="{{ block.settings.url }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+            class="df-subnav__pill{% if is_current %} is-active{% endif %}"
+            {% if is_current %}
+              aria-current="page"
+            {% endif %}
+            {{ block.shopify_attributes }}
+          >
+            {{ block.settings.title | escape }}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Category Sub-Navigation",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 16,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Prefix label (optional)",
+      "default": "Browse"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Desktop alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_item",
+      "name": "Category Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Label",
+          "default": "Shop All"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Sub-Navigation"
+    }
+  ]
+}
+{% endschema %}

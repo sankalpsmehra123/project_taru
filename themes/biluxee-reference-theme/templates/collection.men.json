@@ -1,0 +1,171 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_eyebrow": true,
+        "eyebrow": "MEN'S COLLECTION",
+        "heading_size": "large",
+        "heading_weight": "bold",
+        "text_alignment": "center",
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 24
+      }
+    },
+    "subnav": {
+      "type": "collection-subnav",
+      "blocks": {
+        "nav_icons_page": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Men's 20 Icons",
+            "url": "#men-collection-icons"
+          }
+        },
+        "nav_loafers": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Loafers & Slip-Ons",
+            "url": "shopify:\/\/collections\/mens-loafers"
+          }
+        },
+        "nav_oxfords": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Oxfords & Derbies",
+            "url": "shopify:\/\/collections\/mens-oxfords-derbies"
+          }
+        },
+        "nav_monks": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Monk Straps",
+            "url": "shopify:\/\/collections\/mens-monk-straps"
+          }
+        },
+        "nav_dress": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Dress & Evening",
+            "url": "shopify:\/\/collections\/mens-dress-shoes"
+          }
+        },
+        "nav_boots": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Boots & Chelsea",
+            "url": "shopify:\/\/collections\/mens-boots"
+          }
+        },
+        "nav_sneakers": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Sneakers & Casual",
+            "url": "shopify:\/\/collections\/mens-sneakers"
+          }
+        },
+        "nav_sandals": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Sandals & Slides",
+            "url": "shopify:\/\/collections\/mens-sandals"
+          }
+        }
+      },
+      "block_order": [
+        "nav_icons_page",
+        "nav_loafers",
+        "nav_oxfords",
+        "nav_monks",
+        "nav_dress",
+        "nav_boots",
+        "nav_sneakers",
+        "nav_sandals"
+      ],
+      "settings": {
+        "label": "Bifurcations",
+        "alignment": "center",
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "padding_top": 12,
+        "padding_bottom": 56
+      }
+    },
+    "men_icons": {
+      "type": "icons-showcase",
+      "blocks": {
+        "icon_palma": { "type": "icon_item", "settings": { "collection": "palma", "custom_title": "Palma", "link_label": "EXPLORE ICON" } },
+        "icon_bilbao": { "type": "icon_item", "settings": { "collection": "bilbao", "custom_title": "Bilbao", "link_label": "EXPLORE ICON" } },
+        "icon_lyon": { "type": "icon_item", "settings": { "collection": "lyon", "custom_title": "Lyon", "link_label": "EXPLORE ICON" } },
+        "icon_rioja": { "type": "icon_item", "settings": { "collection": "rioja", "custom_title": "Rioja", "link_label": "EXPLORE ICON" } },
+        "icon_sebastian": { "type": "icon_item", "settings": { "collection": "sebastian", "custom_title": "Sebastian", "link_label": "EXPLORE ICON" } },
+        "icon_canary": { "type": "icon_item", "settings": { "collection": "canary", "custom_title": "Canary", "link_label": "EXPLORE ICON" } },
+        "icon_cairo": { "type": "icon_item", "settings": { "collection": "cairo", "custom_title": "Cairo", "link_label": "EXPLORE ICON" } },
+        "icon_houston": { "type": "icon_item", "settings": { "collection": "houston", "custom_title": "Houston", "link_label": "EXPLORE ICON" } },
+        "icon_plymouth": { "type": "icon_item", "settings": { "collection": "plymouth", "custom_title": "Plymouth", "link_label": "EXPLORE ICON" } },
+        "icon_dallas": { "type": "icon_item", "settings": { "collection": "dallas", "custom_title": "Dallas", "link_label": "EXPLORE ICON" } },
+        "icon_casablanca": { "type": "icon_item", "settings": { "collection": "casablanca", "custom_title": "Casablanca", "link_label": "EXPLORE ICON" } },
+        "icon_athens": { "type": "icon_item", "settings": { "collection": "athens", "custom_title": "Athens", "link_label": "EXPLORE ICON" } },
+        "icon_milano": { "type": "icon_item", "settings": { "collection": "milano", "custom_title": "Milano", "link_label": "EXPLORE ICON" } },
+        "icon_vegas": { "type": "icon_item", "settings": { "collection": "vegas", "custom_title": "Vegas", "link_label": "EXPLORE ICON" } },
+        "icon_genoa": { "type": "icon_item", "settings": { "collection": "genoa", "custom_title": "Genoa", "link_label": "EXPLORE ICON" } },
+        "icon_porto": { "type": "icon_item", "settings": { "collection": "porto", "custom_title": "Porto", "link_label": "EXPLORE ICON" } },
+        "icon_toledo": { "type": "icon_item", "settings": { "collection": "toledo", "custom_title": "Toledo", "link_label": "EXPLORE ICON" } },
+        "icon_alicante": { "type": "icon_item", "settings": { "collection": "alicante", "custom_title": "Alicante", "link_label": "EXPLORE ICON" } },
+        "icon_granada": { "type": "icon_item", "settings": { "collection": "granada", "custom_title": "Granada", "link_label": "EXPLORE ICON" } },
+        "icon_madrid": { "type": "icon_item", "settings": { "collection": "madrid", "custom_title": "Madrid", "link_label": "EXPLORE ICON" } }
+      },
+      "block_order": [
+        "icon_palma", "icon_bilbao", "icon_lyon", "icon_rioja", "icon_sebastian",
+        "icon_canary", "icon_cairo", "icon_houston", "icon_plymouth", "icon_dallas",
+        "icon_casablanca", "icon_athens", "icon_milano", "icon_vegas", "icon_genoa",
+        "icon_porto", "icon_toledo", "icon_alicante", "icon_granada", "icon_madrid"
+      ],
+      "settings": {
+        "anchor_id": "men-collection-icons",
+        "eyebrow": "SHOP BY ICON",
+        "heading": "The Men's Icons",
+        "description": "Explore all 20 Men's Icons and switch between every available colourway directly below.",
+        "columns_desktop": "3",
+        "columns_mobile": "2",
+        "image_ratio": "1 \/ 1",
+        "text_alignment": "left",
+        "show_product_count": true,
+        "show_color_options": true,
+        "max_color_swatches": 10,
+        "show_collection_description": true,
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "subnav",
+    "product-grid",
+    "men_icons"
+  ]
+}

@@ -1,0 +1,219 @@
+{%- style -%}
+  .df-watermark-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .df-watermark-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .df-watermark__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 42rem;
+  }
+
+  .df-watermark__text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    font-family: var(--df-font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(5.4rem, 13.5vw, 19rem);
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(var(--color-foreground), {{ section.settings.watermark_opacity | divided_by: 100.0 }});
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .df-watermark__media {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 44rem);
+    aspect-ratio: 4 / 5;
+    background: #F5F1E8;
+    overflow: hidden;
+    margin: 0 auto 2.8rem;
+  }
+
+  .df-watermark__media img,
+  .df-watermark__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .df-watermark__caption {
+    position: relative;
+    z-index: 1;
+    max-width: 56rem;
+    margin: 0 auto;
+  }
+
+  .df-watermark__heading {
+    font-family: var(--df-font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(2rem, 2.5vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 0 0 1.4rem;
+  }
+
+  .df-watermark__link {
+    display: inline-block;
+    font-family: var(--df-font-sans, 'Jost', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgb(var(--color-foreground));
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.25rem;
+    transition: opacity 0.2s ease;
+  }
+
+  .df-watermark__link:hover {
+    opacity: 0.65;
+  }
+{%- endstyle -%}
+
+<section class="color-{{ section.settings.color_scheme }} gradient df-watermark-{{ section.id }}">
+  <div class="page-width df-watermark__inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    {%- if section.settings.watermark_text != blank -%}
+      <div class="df-watermark__text" aria-hidden="true">
+        {{ section.settings.watermark_text | escape }}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.image != blank -%}
+      <div class="df-watermark__media">
+        {{
+          section.settings.image
+          | image_url: width: 1200
+          | image_tag:
+            widths: '375, 550, 750, 1100',
+            sizes: '(min-width: 750px) 440px, 90vw',
+            loading: 'lazy'
+        }}
+      </div>
+    {%- endif -%}
+
+    <div class="df-watermark__caption">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="df-watermark__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank -%}
+        <a
+          {% if section.settings.link_url != blank %}
+            href="{{ section.settings.link_url }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+          class="df-watermark__link"
+        >
+          {{ section.settings.link_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Watermark Story",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "watermark_text",
+      "label": "Watermark text",
+      "default": "TARU"
+    },
+    {
+      "type": "range",
+      "id": "watermark_opacity",
+      "min": 3,
+      "max": 25,
+      "step": 1,
+      "unit": "%",
+      "label": "Watermark opacity",
+      "default": 7
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Center editorial image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Editorial statement",
+      "default": "Grounded in quiet luxury. Handcrafted for timeless permanence."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "READ OUR STORY"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Watermark Story"
+    }
+  ]
+}
+{% endschema %}

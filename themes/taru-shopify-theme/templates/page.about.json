@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "banner": {
+      "type": "rich-text",
+      "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "01 — WHO WE ARE",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "small"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Everyday things, made from what grows.",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Taru makes the everyday objects of an Indian home — combs, brushes, bottles, bowls, candles, stationery — from bamboo, neem, cork, coconut and other natural materials, so the plastic versions can quietly leave the house. तरु is the Sanskrit word for tree. Everything we sell either grew, or came from something that did.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "caption",
+        "heading",
+        "text"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 64,
+        "padding_bottom": 56
+      }
+    },
+    "pillars": {
+      "type": "value-pillars",
+      "blocks": {
+        "mission": {
+          "type": "pillar",
+          "settings": {
+            "title": "Mission",
+            "text": "Replace the plastic in everyday life with natural objects good enough to keep for years."
+          }
+        },
+        "promise": {
+          "type": "pillar",
+          "settings": {
+            "title": "Promise",
+            "text": "Made from what grows. Made to last."
+          }
+        },
+        "packaging": {
+          "type": "pillar",
+          "settings": {
+            "title": "Packaging",
+            "text": "Paper, kraft, brass foil and wax. Nothing plastic."
+          }
+        }
+      },
+      "block_order": [
+        "mission",
+        "promise",
+        "packaging"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "pillars"
+  ]
+}

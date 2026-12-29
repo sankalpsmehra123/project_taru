@@ -1,0 +1,105 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-0": {
+          "type": "announcement",
+          "settings": {
+            "label": "तरु",
+            "highlight": "NATURAL GOODS · MADE IN INDIA",
+            "text": "तरु · Natural goods · Made in India",
+            "link": "/collections/all"
+          }
+        },
+        "announcement-1": {
+          "type": "announcement",
+          "settings": {
+            "label": "MATERIALS",
+            "highlight": "BAMBOO · NEEM · CORK · COCONUT",
+            "text": "Made from what grows. Made to last.",
+            "link": "/pages/about"
+          }
+        },
+        "announcement-2": {
+          "type": "announcement",
+          "settings": {
+            "label": "PACKAGING",
+            "highlight": "PAPER, KRAFT & WAX",
+            "text": "Quiet. Earthy. Made to last.",
+            "link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "announcement-0",
+        "announcement-1",
+        "announcement-2"
+      ],
+      "settings": {
+        "display_mode": "marquee",
+        "marquee_bg_color": "#1E3326",
+        "marquee_text_color": "#EEE8DA",
+        "marquee_speed": 52,
+        "marquee_note": "Quiet. Earthy. Made to last.",
+        "banner_bg_color": "#F5F1E8",
+        "banner_text_color": "#1E3326",
+        "banner_label_color": "#4A3426",
+        "banner_divider_color": "#B08D57",
+        "auto_rotate": true,
+        "change_slides_speed": 4,
+        "color_scheme": "scheme-3",
+        "show_line_separator": true,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "objects_mega": {
+          "type": "mega_menu_item",
+          "settings": {
+            "title": "Objects",
+            "url": "/collections/all",
+            "col1_heading": "By room",
+            "col1_links": "Hair & Grooming | /collections/all\nOral Care | /collections/all\nBath & Counter | /collections/all\nHome Sets | /collections/all",
+            "col2_heading": "First Objects",
+            "col2_links": "Neem wood wide-tooth comb | /collections/all\nBamboo paddle brush | /collections/all\nDual-wood fine-tooth comb | /collections/all\nBamboo toothbrush | /collections/all\nBamboo and neem home set | /collections/all",
+            "col3_heading": "Materials",
+            "col3_links": "Neem wood | /collections/all\nLayered bamboo | /collections/all\nCork & coconut | /collections/all\nPaper & kraft | /pages/about",
+            "promo_heading": "Made from what grows",
+            "promo_link_label": "Explore collection",
+            "promo_link_url": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "objects_mega"
+      ],
+      "settings": {
+        "logo_position": "top-center",
+        "mobile_logo_position": "center",
+        "menu": "main-menu",
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "show_drawer_menu_desktop": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-2",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "margin_bottom": 0,
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

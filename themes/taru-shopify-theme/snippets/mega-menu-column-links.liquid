@@ -1,0 +1,33 @@
+{% doc %}
+  Parses newline-delimited "Label | /url" lines into list-item links for mega menus and drawers.
+
+  @param {string} links_text - Newline-separated "Label | /url" entries.
+  @param {string} [link_class] - CSS class applied to each anchor.
+  @param {string} [active_class] - CSS class applied when current path matches item URL.
+{% enddoc %}
+{%- assign raw_lines = links_text | newline_to_br | split: '<br />' -%}
+{%- for raw_line in raw_lines -%}
+  {%- assign clean_line = raw_line | strip -%}
+  {%- if clean_line != blank -%}
+    {%- assign parts = clean_line | split: '|' -%}
+    {%- assign item_label = parts[0] | strip -%}
+    {%- assign item_url = parts[1] | strip -%}
+    {%- if item_label != blank -%}
+      <li>
+        <a
+          {% if item_url != blank %}
+            href="{{ item_url }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+          class="{{ link_class }}{% if item_url != blank and request.path == item_url %} {{ active_class }}{% endif %}"
+          {% if item_url != blank and request.path == item_url %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- item_label | escape -}}
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

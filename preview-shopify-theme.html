@@ -1,0 +1,823 @@
+<!doctype html>
+<html class="js" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Taru (तरु) — Local Shopify Theme Preview</title>
+  <link rel="icon" type="image/svg+xml" href="themes/taru-shopify-theme/assets/taru-seal-forest.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Exact CSS loaded directly from themes/taru-shopify-theme/assets/ -->
+  <link rel="stylesheet" href="themes/taru-shopify-theme/assets/base.css" />
+  <link rel="stylesheet" href="themes/taru-shopify-theme/assets/section-rich-text.css" />
+  <link rel="stylesheet" href="themes/taru-shopify-theme/assets/component-card.css" />
+  <link rel="stylesheet" href="themes/taru-shopify-theme/assets/component-price.css" />
+  <link rel="stylesheet" href="themes/taru-shopify-theme/assets/component-newsletter.css" />
+  <link rel="stylesheet" href="themes/taru-shopify-theme/assets/component-list-menu.css" />
+  <link rel="stylesheet" href="themes/taru-shopify-theme/assets/section-footer.css" />
+  <link rel="stylesheet" href="themes/taru-shopify-theme/assets/taru-theme.css" />
+
+  <style>
+    /* Theme color schemes mirroring taru-shopify-theme/config/settings_data.json */
+    :root,
+    .color-scheme-1 {
+      --color-background: 238, 232, 218;
+      --gradient-background: #EEE8DA;
+      --color-foreground: 30, 51, 38;
+      --color-background-contrast: 245, 241, 232;
+      --color-shadow: 30, 51, 38;
+      --color-button: 30, 51, 38;
+      --color-button-text: 238, 232, 218;
+      --color-secondary-button: 238, 232, 218;
+      --color-secondary-button-text: 30, 51, 38;
+      --color-link: 30, 51, 38;
+      --page-width: 120rem;
+      --font-body-family: 'Jost', sans-serif;
+      --font-body-style: normal;
+      --font-body-weight: 400;
+      --font-heading-family: 'Cormorant Garamond', Georgia, serif;
+      --font-heading-style: normal;
+      --font-heading-weight: 500;
+      --font-body-scale: 1.0;
+      --font-heading-scale: 1.25;
+      --buttons-radius: 0px;
+      --buttons-border-width: 1px;
+      --inputs-radius: 0px;
+      --inputs-border-width: 1px;
+    }
+
+    .color-scheme-2 {
+      --color-background: 245, 241, 232;
+      --gradient-background: #F5F1E8;
+      --color-foreground: 30, 51, 38;
+      --color-button: 30, 51, 38;
+      --color-button-text: 245, 241, 232;
+      --color-secondary-button: 245, 241, 232;
+      --color-secondary-button-text: 30, 51, 38;
+    }
+
+    .color-scheme-3 {
+      --color-background: 30, 51, 38;
+      --gradient-background: #1E3326;
+      --color-foreground: 238, 232, 218;
+      --color-button: 238, 232, 218;
+      --color-button-text: 30, 51, 38;
+      --color-secondary-button: 30, 51, 38;
+      --color-secondary-button-text: 196, 164, 107;
+    }
+
+    .color-scheme-6 {
+      --color-background: 255, 255, 255;
+      --gradient-background: #ffffff;
+      --color-foreground: 30, 51, 38;
+      --color-button: 30, 51, 38;
+      --color-button-text: 238, 232, 218;
+      --color-secondary-button: 255, 255, 255;
+      --color-secondary-button-text: 30, 51, 38;
+      background-color: #ffffff;
+      color: #1E3326;
+    }
+
+    html {
+      font-size: 62.5%;
+    }
+
+    body {
+      margin: 0;
+      background-color: #EEE8DA;
+      color: #1E3326;
+      font-family: 'Jost', sans-serif;
+      font-size: 1.6rem;
+      line-height: 1.65;
+    }
+
+    .preview-nav-strip {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding: 1rem 2rem 1.4rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .preview-nav-strip a {
+      color: #1E3326;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .preview-nav-strip a:hover {
+      border-bottom-color: #1E3326;
+    }
+
+    /* Section styles extracted from taru-shopify-theme/sections/*.liquid */
+    .df-hero-preview {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: #1E3326;
+    }
+
+    .df-hero-preview::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(196, 164, 107, 0.42);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .df-hero-preview::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(30, 51, 38, 0.35);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .df-hero__media--full {
+      width: 100%;
+      height: calc(100vh - 110px);
+      min-height: 520px;
+      max-height: 860px;
+    }
+
+    .df-hero__media--full video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .df-hero__content {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 3.2rem 2rem 5.6rem;
+      text-align: center;
+      color: #EEE8DA;
+    }
+
+    .df-hero__eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin: 0 0 1.2rem;
+      color: #C4A46B;
+    }
+
+    .df-hero__heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(3rem, 4.8vw, 5.4rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0 0 2rem;
+      color: #EEE8DA;
+    }
+
+    .df-hero__links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.6rem 3.6rem;
+    }
+
+    .df-hero__link {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #EEE8DA;
+      border-bottom: 1px solid #C4A46B;
+      padding-bottom: 0.3rem;
+    }
+
+    .df-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media (min-width: 750px) {
+      .df-dual-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .df-dual-panel {
+      position: relative;
+      aspect-ratio: 5 / 6;
+      min-height: 46rem;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .df-dual-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .df-dual-panel:hover img {
+      transform: scale(1.03);
+    }
+
+    .df-dual-panel__scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.72) 34%, rgba(255, 255, 255, 0) 68%);
+    }
+
+    .df-dual-panel__content {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 3.6rem;
+      color: #1E3326;
+      z-index: 2;
+    }
+
+    .df-dual-panel__eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #4C5B50;
+      margin-bottom: 0.8rem;
+    }
+
+    .df-dual-panel__title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 3.2vw, 3.6rem);
+      font-weight: 500;
+      margin: 0 0 0.8rem;
+      color: #1E3326;
+    }
+
+    .df-dual-panel__desc {
+      font-size: 1.4rem;
+      max-width: 42rem;
+      margin: 0 0 1.6rem;
+      color: #1E3326;
+    }
+
+    .df-dual-panel .df-hero__link {
+      color: #1E3326;
+      border-bottom-color: #1E3326;
+    }
+
+    .df-split-section {
+      padding: 6.4rem 0 4.8rem;
+    }
+
+    .df-split-header {
+      text-align: center;
+      margin-bottom: 3.6rem;
+    }
+
+    .df-split-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #4C5B50;
+      margin-bottom: 1rem;
+    }
+
+    .df-split-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 3.6vw, 3.6rem);
+      font-weight: 500;
+      margin: 0;
+      color: #1E3326;
+    }
+
+    .df-split-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.8rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (max-width: 749px) {
+      .df-split-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .df-split-card__media {
+      display: block;
+      aspect-ratio: 4 / 5;
+      background: #ffffff;
+      overflow: hidden;
+      margin-bottom: 1.6rem;
+    }
+
+    .df-split-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      mix-blend-mode: multiply;
+      transition: transform 0.6s ease;
+    }
+
+    .df-split-card__media:hover img {
+      transform: scale(1.03);
+    }
+
+    .df-split-card__heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      margin: 0 0 0.6rem;
+      color: #1E3326;
+    }
+
+    .df-split-card__caption {
+      font-size: 1.4rem;
+      color: #4C5B50;
+      margin-bottom: 1rem;
+    }
+
+    .df-split-card__link {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1E3326;
+      text-decoration: none;
+      border-bottom: 1px solid #B08D57;
+      padding-bottom: 2px;
+    }
+
+    .df-featured-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    @media (max-width: 989px) {
+      .df-featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .df-product-card__media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #ffffff;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+
+    .df-product-card__media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: multiply;
+      transition: opacity 0.35s ease;
+    }
+
+    .df-product-card__media img.secondary {
+      opacity: 0;
+    }
+
+    .df-product-card__media:hover img.primary {
+      opacity: 0;
+    }
+
+    .df-product-card__media:hover img.secondary {
+      opacity: 1;
+    }
+
+    .df-watermark-box {
+      position: relative;
+      padding: 7rem 2rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .df-watermark-bg {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(6rem, 15vw, 18rem);
+      letter-spacing: 0.36em;
+      color: rgba(30, 51, 38, 0.08);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .df-pillars-strip {
+      border-top: 1px solid rgba(30, 51, 38, 0.14);
+      border-bottom: 1px solid rgba(30, 51, 38, 0.14);
+      padding: 4.4rem 0;
+    }
+
+    .df-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3.6rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    @media (max-width: 749px) {
+      .df-pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-badge-bar {
+      position: fixed;
+      right: 1.6rem;
+      bottom: 1.6rem;
+      z-index: 99;
+      background: #1E3326;
+      color: #EEE8DA;
+      border: 1px solid #C4A46B;
+      padding: 1rem 1.4rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      box-shadow: 0 12px 30px rgba(30, 51, 38, 0.25);
+    }
+
+    .preview-badge-bar button {
+      background: none;
+      border: none;
+      color: #C4A46B;
+      cursor: pointer;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="color-scheme-1 gradient">
+  <!-- 1. Announcement Bar (taru-shopify-theme/sections/announcement-bar.liquid) -->
+  <div
+    class="df-discount-marquee"
+    role="region"
+    aria-label="Brand announcements"
+    style="--df-marquee-bg:#1E3326;--df-marquee-color:#EEE8DA;--df-marquee-duration:45s;"
+  >
+    <div class="df-discount-marquee__viewport">
+      <div class="df-discount-marquee__track">
+        <div class="df-discount-marquee__group">
+          <div class="df-discount-marquee__cycle">
+            <span class="df-discount-marquee__item">
+              <span class="df-discount-marquee__label">तरु</span>
+              <span class="df-discount-marquee__highlight">NATURAL GOODS · MADE IN INDIA</span>
+            </span>
+            <span class="df-discount-marquee__divider"></span>
+            <span class="df-discount-marquee__item">
+              <span class="df-discount-marquee__label">MATERIALS</span>
+              <span class="df-discount-marquee__highlight">BAMBOO · NEEM · CORK · COCONUT</span>
+            </span>
+            <span class="df-discount-marquee__divider"></span>
+            <span class="df-discount-marquee__item">
+              <span class="df-discount-marquee__label">PROMISE</span>
+              <span class="df-discount-marquee__highlight">MADE FROM WHAT GROWS. MADE TO LAST.</span>
+            </span>
+            <span class="df-discount-marquee__divider"></span>
+          </div>
+          <div class="df-discount-marquee__cycle" aria-hidden="true">
+            <span class="df-discount-marquee__item">
+              <span class="df-discount-marquee__label">तरु</span>
+              <span class="df-discount-marquee__highlight">NATURAL GOODS · MADE IN INDIA</span>
+            </span>
+            <span class="df-discount-marquee__divider"></span>
+            <span class="df-discount-marquee__item">
+              <span class="df-discount-marquee__label">MATERIALS</span>
+              <span class="df-discount-marquee__highlight">BAMBOO · NEEM · CORK · COCONUT</span>
+            </span>
+            <span class="df-discount-marquee__divider"></span>
+            <span class="df-discount-marquee__item">
+              <span class="df-discount-marquee__label">PROMISE</span>
+              <span class="df-discount-marquee__highlight">MADE FROM WHAT GROWS. MADE TO LAST.</span>
+            </span>
+            <span class="df-discount-marquee__divider"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Two-Tier Header (taru-shopify-theme/sections/header.liquid) -->
+  <div class="header-wrapper color-scheme-1 gradient header-wrapper--border-bottom">
+    <div class="page-width" style="padding-top:1.4rem;text-align:center;">
+      <a href="#top" aria-label="Taru home" style="display:inline-block;">
+        <img
+          src="themes/taru-shopify-theme/assets/taru-horizontal-forest.svg"
+          alt="Taru"
+          width="190"
+          height="36"
+          style="width:190px;height:auto;display:block;margin:0 auto;"
+        />
+      </a>
+      <nav class="preview-nav-strip" aria-label="Primary navigation">
+        <a href="#top">Home</a>
+        <a href="#objects">Objects</a>
+        <a href="#debut">The Debut Objects</a>
+        <a href="#story">Who We Are</a>
+        <a href="#footer">Studio</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 3. Editorial Hero Video (taru-shopify-theme/sections/editorial-hero.liquid) -->
+    <section class="df-hero-preview" aria-label="Taru hero film">
+      <div class="df-hero__media--full">
+        <video autoplay muted loop playsinline poster="media/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup (3).png">
+          <source src="media/videos/TARU.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="df-hero__content">
+        <p class="df-hero__eyebrow">तरु · NATURAL GOODS · MADE IN INDIA</p>
+        <h1 class="df-hero__heading">Everyday things, made from what grows.</h1>
+        <div class="df-hero__links">
+          <a href="#debut" class="df-hero__link">Explore objects</a>
+          <a href="#story" class="df-hero__link">Who we are</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Rich Text Brand Statement (Paper scheme-2) -->
+    <section id="story" class="rich-text color-scheme-2 gradient" style="padding:6.4rem 2rem;text-align:center;border-bottom:1px solid rgba(30,51,38,0.12);">
+      <div class="page-width" style="max-width:74rem;margin:0 auto;">
+        <p style="font-size:1.15rem;letter-spacing:0.28em;text-transform:uppercase;color:#4C5B50;margin:0 0 1rem;">
+          BAMBOO · NEEM · CORK · COCONUT
+        </p>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,4vw,4.4rem);font-weight:500;margin:0 0 1.6rem;color:#1E3326;">
+          Made from what grows. Made to last.
+        </h2>
+        <p style="font-size:1.55rem;color:#4C5B50;margin:0 0 2.4rem;">
+          <span style="font-family:'Tiro Devanagari Hindi',serif;">तरु</span> is the Sanskrit word for tree. Everything we offer either grew, or came from something that did. We make good objects, price them fairly, and let the material do the talking.
+        </p>
+        <a href="#debut" class="button button--secondary">Preview collection</a>
+      </div>
+    </section>
+
+    <!-- 5. Editorial Dual Banner (taru-shopify-theme/sections/editorial-dual-banner.liquid) -->
+    <section>
+      <ul class="df-dual-grid">
+        <li class="df-dual-panel">
+          <img src="media/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (1).png" alt="Neem wood comb" />
+          <div class="df-dual-panel__scrim"></div>
+          <div class="df-dual-panel__content">
+            <div class="df-dual-panel__eyebrow">NEEM &amp; BAMBOO</div>
+            <h3 class="df-dual-panel__title">Combs and brushes</h3>
+            <p class="df-dual-panel__desc">Cut from neem wood and layered bamboo, polished by hand to stay on your shelf for years.</p>
+            <a href="#debut" class="df-hero__link">View objects</a>
+          </div>
+        </li>
+        <li class="df-dual-panel">
+          <img src="media/images/toothbrush/Gemini_Generated_Image_6850le6850le6850 (2).png" alt="Bamboo toothbrush" />
+          <div class="df-dual-panel__scrim"></div>
+          <div class="df-dual-panel__content">
+            <div class="df-dual-panel__eyebrow">ORAL &amp; BATH</div>
+            <h3 class="df-dual-panel__title">Daily home rituals</h3>
+            <p class="df-dual-panel__desc">One less plastic thing in your bathroom — carved bamboo brushes and natural home sets.</p>
+            <a href="#debut" class="df-hero__link">View objects</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. Editorial Split Grid (3-column on pure white so products blend seamlessly) -->
+    <section id="objects" class="df-split-section color-scheme-6 gradient" style="background-color:#ffffff;">
+      <div class="page-width">
+        <div class="df-split-header">
+          <div class="df-split-eyebrow">FIRST OBJECTS</div>
+          <h2 class="df-split-title">Material first, nothing cute</h2>
+        </div>
+        <ul class="df-split-list">
+          <li>
+            <a href="#debut" class="df-split-card__media">
+              <img src="media/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (2).png" alt="Neem wood wide-tooth comb" />
+            </a>
+            <h3 class="df-split-card__heading">Neem wood wide-tooth comb</h3>
+            <p class="df-split-card__caption">Cut from neem wood and polished by hand. Wide teeth for thick hair, a rounded spine that sits easily in the palm.</p>
+            <a href="#debut" class="df-split-card__link">Explore object</a>
+          </li>
+          <li>
+            <a href="#debut" class="df-split-card__media">
+              <img src="media/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup.png" alt="Bamboo paddle brush" />
+            </a>
+            <h3 class="df-split-card__heading">Bamboo paddle brush</h3>
+            <p class="df-split-card__caption">Layered bamboo handle and rounded pins set in a breathable cushion, shaped for everyday care.</p>
+            <a href="#debut" class="df-split-card__link">Explore object</a>
+          </li>
+          <li>
+            <a href="#debut" class="df-split-card__media">
+              <img src="media/images/toothbrush/Gemini_Generated_Image_6850le6850le6850 (3).png" alt="Bamboo toothbrush" />
+            </a>
+            <h3 class="df-split-card__heading">Bamboo toothbrush</h3>
+            <p class="df-split-card__caption">Tapered bamboo handle paired with soft charcoal bristles, packaged in uncoated paper and kraft.</p>
+            <a href="#debut" class="df-split-card__link">Explore object</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Featured Collection Grid (Pure white #FFFFFF product showcase) -->
+    <section id="debut" class="color-scheme-6" style="padding:5.6rem 0;background-color:#ffffff;">
+      <div class="page-width">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.8rem;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <p style="font-size:1.1rem;letter-spacing:0.28em;text-transform:uppercase;color:#4C5B50;margin:0 0 0.6rem;">COLLECTION PREVIEW</p>
+            <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,3.4vw,3.4rem);font-weight:500;margin:0;color:#1E3326;">The Debut Objects</h2>
+          </div>
+          <a href="#objects" class="df-split-card__link">View first objects</a>
+        </div>
+
+        <ul class="df-featured-grid">
+          <li>
+            <div class="df-product-card__media">
+              <img class="primary" src="media/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (2).png" alt="Neem wood wide-tooth comb" />
+              <img class="secondary" src="media/images/comb/Gemini_Generated_Image_8juw7r8juw7r8juw (1).png" alt="" />
+            </div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin:0 0 0.3rem;color:#1E3326;">Neem wood wide-tooth comb</h3>
+            <p style="font-size:1.3rem;color:#4C5B50;margin:0;">Neem wood · Hand-sanded</p>
+          </li>
+          <li>
+            <div class="df-product-card__media">
+              <img class="primary" src="media/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup.png" alt="Bamboo paddle brush" />
+              <img class="secondary" src="media/images/paddle-comb/Gemini_Generated_Image_9wupds9wupds9wup (3).png" alt="" />
+            </div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin:0 0 0.3rem;color:#1E3326;">Bamboo paddle brush</h3>
+            <p style="font-size:1.3rem;color:#4C5B50;margin:0;">Layered bamboo · Cushioned pins</p>
+          </li>
+          <li>
+            <div class="df-product-card__media">
+              <img class="primary" src="media/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (2).png" alt="Dual-wood fine-tooth comb" />
+              <img class="secondary" src="media/images/toothbrush/Gemini_Generated_Image_esr9cmesr9cmesr9 (1).png" alt="" />
+            </div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin:0 0 0.3rem;color:#1E3326;">Dual-wood fine-tooth comb</h3>
+            <p style="font-size:1.3rem;color:#4C5B50;margin:0;">Two-tone hardwood · Fine teeth</p>
+          </li>
+          <li>
+            <div class="df-product-card__media">
+              <img class="primary" src="media/images/toothbrush/Gemini_Generated_Image_6850le6850le6850 (3).png" alt="Bamboo toothbrush" />
+              <img class="secondary" src="media/images/toothbrush/Gemini_Generated_Image_6850le6850le6850.png" alt="" />
+            </div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin:0 0 0.3rem;color:#1E3326;">Bamboo toothbrush</h3>
+            <p style="font-size:1.3rem;color:#4C5B50;margin:0;">Bamboo handle · Charcoal bristles</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. Brand Watermark (taru-shopify-theme/sections/brand-watermark.liquid) -->
+    <section class="df-watermark-box color-scheme-1 gradient">
+      <div class="df-watermark-bg" aria-hidden="true">TARU</div>
+      <div style="position:relative;z-index:1;">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,3vw,3.2rem);font-style:italic;font-weight:500;margin:0 0 1.4rem;color:#1E3326;">
+          Quiet. Earthy. Made to last.
+        </h2>
+        <a href="#story" class="df-split-card__link">Who we are</a>
+      </div>
+    </section>
+
+    <!-- 9. Newsletter (Forest scheme-3) -->
+    <section id="newsletter" class="color-scheme-3 gradient" style="background:#1E3326;color:#EEE8DA;padding:6.4rem 2rem;text-align:center;">
+      <div class="page-width" style="max-width:56rem;margin:0 auto;">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,3.6vw,3.8rem);font-weight:500;margin:0 0 1rem;color:#EEE8DA;">
+          Join the early note
+        </h2>
+        <p style="font-size:1.5rem;color:rgba(238,232,218,0.85);margin:0 0 2.4rem;">
+          Leave your email to hear when our first small batch opens.
+        </p>
+        <form style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;" onsubmit="event.preventDefault(); document.getElementById('news-msg').textContent='Thank you. Your email was captured in local preview mode.';">
+          <input
+            type="email"
+            required
+            placeholder="Email address"
+            style="flex:1;min-width:220px;padding:1.2rem 1.4rem;background:#F5F1E8;color:#1E3326;border:1px solid #C4A46B;font-family:'Jost',sans-serif;font-size:1.4rem;"
+          />
+          <button type="submit" class="button" style="background:#EEE8DA;color:#1E3326;border:1px solid #EEE8DA;padding:0 2.4rem;">
+            Subscribe
+          </button>
+        </form>
+        <p id="news-msg" style="margin-top:1rem;font-size:1.25rem;color:#C4A46B;"></p>
+      </div>
+    </section>
+
+    <!-- 10. Value Pillars -->
+    <section class="df-pillars-strip color-scheme-1 gradient">
+      <div class="page-width">
+        <ul class="df-pillars-grid">
+          <li>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:500;margin:0 0 0.6rem;color:#1E3326;">Material first</h3>
+            <p style="font-size:1.4rem;color:#4C5B50;margin:0;">Bamboo, neem wood, cork and coconut with honest finishes.</p>
+          </li>
+          <li>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:500;margin:0 0 0.6rem;color:#1E3326;">Made in India</h3>
+            <p style="font-size:1.4rem;color:#4C5B50;margin:0;">Everyday objects good enough to keep for years.</p>
+          </li>
+          <li>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:500;margin:0 0 0.6rem;color:#1E3326;">Paper and kraft</h3>
+            <p style="font-size:1.4rem;color:#4C5B50;margin:0;">Uncoated paper boxes, kraft bands, and wax seals — nothing plastic.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Taru Forest Footer (taru-shopify-theme/sections/footer.liquid) -->
+  <footer
+    id="footer"
+    class="footer taru-footer taru-footer--custom-colors taru-footer--uppercase"
+    style="--bf-bg:#1E3326;--bf-text:#EEE8DA;--bf-muted:#C4A46B;--bf-border:#4E5D4E;--bf-pad-top:52px;--bf-pad-bottom:44px;--bf-link-size:12px;"
+  >
+    <div class="taru-footer__top page-width taru-footer__top--divided">
+      <div class="taru-footer__columns taru-footer__columns--2 taru-footer__columns--split">
+        <div class="taru-footer__col">
+          <div class="taru-footer__col-inner">
+            <h2 class="taru-footer__col-heading">Objects</h2>
+            <ul class="taru-footer__link-list list-unstyled">
+              <li class="taru-footer__link-item"><a href="#top" class="taru-footer__link">Home</a></li>
+              <li class="taru-footer__link-item"><a href="#debut" class="taru-footer__link">Collection</a></li>
+              <li class="taru-footer__link-item"><a href="#objects" class="taru-footer__link">Combs &amp; Brushes</a></li>
+              <li class="taru-footer__link-item"><a href="#objects" class="taru-footer__link">Oral Care</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="taru-footer__col">
+          <div class="taru-footer__col-inner">
+            <h2 class="taru-footer__col-heading">Studio</h2>
+            <ul class="taru-footer__link-list list-unstyled">
+              <li class="taru-footer__link-item"><a href="#story" class="taru-footer__link">Who We Are</a></li>
+              <li class="taru-footer__link-item"><a href="#footer" class="taru-footer__link">Contact</a></li>
+              <li class="taru-footer__link-item"><a href="#newsletter" class="taru-footer__link">Early Note</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="taru-footer__extras" style="margin-top:3rem;text-align:center;">
+        <img src="themes/taru-shopify-theme/assets/taru-primary-rice.svg" alt="Taru primary mark" style="width:120px;height:auto;margin:0 auto;" />
+      </div>
+    </div>
+
+    <div class="taru-footer__bottom page-width">
+      <div class="taru-footer__bottom-bar">
+        <div class="taru-footer__care">
+          <span class="taru-footer__care-title">
+            <span class="taru-footer__care-label">Studio Care</span>
+          </span>
+          <a href="mailto:care@projecttaru.com" class="taru-footer__care-email">care@projecttaru.com</a>
+        </div>
+        <div class="taru-footer__copyright">
+          <small class="taru-footer__copyright-text">&copy; 2026 TARU (तरु) · Quiet. Earthy. Made to last.</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="preview-badge-bar" id="preview-badge">
+    <span>Local preview of <code>themes/taru-shopify-theme/</code></span>
+    <button type="button" aria-label="Dismiss notice" onclick="document.getElementById('preview-badge').remove()">&times;</button>
+  </div>
+</body>
+</html>

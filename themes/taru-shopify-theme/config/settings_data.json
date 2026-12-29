@@ -1,0 +1,93 @@
+{
+  "current": {
+    "logo_width": 190,
+    "card_style": "standard",
+    "brand_headline": "Made from what grows. Made to last.",
+    "brand_description": "<p>Taru makes the everyday objects of an Indian home — combs, brushes, bottles, bowls, candles, stationery — from bamboo, neem, cork, coconut and other natural materials.</p>",
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#EEE8DA",
+          "background_gradient": "",
+          "text": "#1E3326",
+          "button": "#1E3326",
+          "button_label": "#EEE8DA",
+          "secondary_button_label": "#1E3326",
+          "shadow": "#1E3326"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#F5F1E8",
+          "background_gradient": "",
+          "text": "#1E3326",
+          "button": "#1E3326",
+          "button_label": "#F5F1E8",
+          "secondary_button_label": "#1E3326",
+          "shadow": "#1E3326"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#1E3326",
+          "background_gradient": "",
+          "text": "#EEE8DA",
+          "button": "#EEE8DA",
+          "button_label": "#1E3326",
+          "secondary_button_label": "#C4A46B",
+          "shadow": "#1E3326"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#4A3426",
+          "background_gradient": "",
+          "text": "#EEE8DA",
+          "button": "#EEE8DA",
+          "button_label": "#4A3426",
+          "secondary_button_label": "#C4A46B",
+          "shadow": "#4A3426"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#A87A4E",
+          "background_gradient": "",
+          "text": "#F5F1E8",
+          "button": "#1E3326",
+          "button_label": "#EEE8DA",
+          "secondary_button_label": "#F5F1E8",
+          "shadow": "#4A3426"
+        }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#FFFFFF",
+          "background_gradient": "",
+          "text": "#1E3326",
+          "button": "#1E3326",
+          "button_label": "#EEE8DA",
+          "secondary_button_label": "#1E3326",
+          "shadow": "#1E3326"
+        }
+      }
+    },
+    "buttons_radius": 0,
+    "buttons_border_thickness": 1,
+    "buttons_border_opacity": 100,
+    "buttons_shadow_opacity": 0,
+    "inputs_radius": 0,
+    "inputs_border_thickness": 1,
+    "inputs_border_opacity": 25,
+    "inputs_shadow_opacity": 0,
+    "card_corner_radius": 0,
+    "card_border_thickness": 1,
+    "card_border_opacity": 12,
+    "card_shadow_opacity": 0,
+    "collection_card_corner_radius": 0,
+    "collection_card_border_thickness": 1,
+    "collection_card_border_opacity": 12,
+    "badge_corner_radius": 0,
+    "content_for_index": []
+  }
+}

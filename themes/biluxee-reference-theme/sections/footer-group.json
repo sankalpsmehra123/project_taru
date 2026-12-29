@@ -1,0 +1,90 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "left_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "",
+            "menu": "main-menu",
+            "combine_custom_and_menu": true,
+            "link_1_label": "Home",
+            "link_1_url": "\/",
+            "link_2_label": "Men",
+            "link_2_url": "shopify:\/\/pages\/men",
+            "link_3_label": "Women",
+            "link_3_url": "shopify:\/\/pages\/women",
+            "link_4_label": "Shop Men",
+            "link_4_url": "shopify:\/\/collections\/men",
+            "link_5_label": "Shop Women",
+            "link_5_url": "shopify:\/\/collections\/women",
+            "link_6_label": "The Icons",
+            "link_6_url": "shopify:\/\/pages\/the-icons"
+          }
+        },
+        "right_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "",
+            "menu": "footer",
+            "combine_custom_and_menu": false,
+            "link_1_label": "",
+            "link_1_url": "",
+            "link_2_label": "Refund & RETURN policy",
+            "link_2_url": "shopify:\/\/pages\/returns-exchanges-and-refunds-policy",
+            "link_3_label": "PRIVACY POLICY",
+            "link_3_url": "https:\/\/shopbiluxee.com\/policies\/privacy-policy",
+            "link_4_label": "contact us",
+            "link_4_url": "",
+            "link_5_label": "",
+            "link_5_url": "",
+            "link_6_label": "",
+            "link_6_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "left_links",
+        "right_links"
+      ],
+      "settings": {
+        "use_custom_colors": true,
+        "background_color": "#eae6e1",
+        "text_color": "#2b2927",
+        "muted_color": "#85807b",
+        "divider_color": "#d5d0ca",
+        "color_scheme": "scheme-1",
+        "show_center_divider": true,
+        "show_decorative_sparkles": true,
+        "mobile_layout": "two_column",
+        "link_uppercase": true,
+        "link_font_size": 12,
+        "show_customer_care": true,
+        "show_care_icon": true,
+        "care_label": "+91 8287 673328",
+        "care_email": "care@shopbiluxee.com",
+        "care_link": "mailto:care@shopbiluxee.com",
+        "show_copyright": true,
+        "show_copyright_year": true,
+        "copyright_text": "BILUXEE.",
+        "newsletter_enable": false,
+        "newsletter_heading": "Subscribe To Our Newsletters",
+        "enable_follow_on_shop": false,
+        "show_social": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": false,
+        "show_policy": false,
+        "margin_top": 0,
+        "padding_top": 48,
+        "padding_bottom": 44
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

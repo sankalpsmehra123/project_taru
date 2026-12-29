@@ -1,0 +1,156 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_eyebrow": true,
+        "eyebrow": "WOMEN'S COLLECTION",
+        "heading_size": "large",
+        "heading_weight": "bold",
+        "text_alignment": "center",
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 24
+      }
+    },
+    "subnav": {
+      "type": "collection-subnav",
+      "blocks": {
+        "nav_icons_page": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Women's 14 Icons",
+            "url": "#women-collection-icons"
+          }
+        },
+        "nav_pumps": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Sculpted High Pumps",
+            "url": "shopify:\/\/collections\/sculpted-high-pump"
+          }
+        },
+        "nav_evening": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Evening Heels",
+            "url": "shopify:\/\/collections\/evening-heels"
+          }
+        },
+        "nav_ankle": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Sculpted Ankle Boots",
+            "url": "shopify:\/\/collections\/sculpted-ankle-boots"
+          }
+        },
+        "nav_knee": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Knee-High Boots",
+            "url": "shopify:\/\/collections\/knee-high-boots"
+          }
+        },
+        "nav_flats": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Everyday Flats",
+            "url": "shopify:\/\/collections\/everyday-flats"
+          }
+        },
+        "nav_mid": {
+          "type": "nav_item",
+          "settings": {
+            "title": "Mid Length Boots",
+            "url": "shopify:\/\/collections\/mid-length-boots"
+          }
+        }
+      },
+      "block_order": [
+        "nav_icons_page",
+        "nav_pumps",
+        "nav_evening",
+        "nav_ankle",
+        "nav_knee",
+        "nav_flats",
+        "nav_mid"
+      ],
+      "settings": {
+        "label": "Silhouettes",
+        "alignment": "center",
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "padding_top": 12,
+        "padding_bottom": 56
+      }
+    },
+    "women_icons": {
+      "type": "icons-showcase",
+      "blocks": {
+        "icon_amara": { "type": "icon_item", "settings": { "collection": "amara", "custom_title": "Amara", "link_label": "EXPLORE ICON" } },
+        "icon_cindy": { "type": "icon_item", "settings": { "collection": "cindy", "custom_title": "Cindy", "link_label": "EXPLORE ICON" } },
+        "icon_como": { "type": "icon_item", "settings": { "collection": "como", "custom_title": "Como", "link_label": "EXPLORE ICON" } },
+        "icon_elise": { "type": "icon_item", "settings": { "collection": "elise-1", "custom_title": "Elise", "link_label": "EXPLORE ICON" } },
+        "icon_firenze": { "type": "icon_item", "settings": { "collection": "firenze", "custom_title": "Firenze", "link_label": "EXPLORE ICON" } },
+        "icon_laura": { "type": "icon_item", "settings": { "collection": "laura", "custom_title": "Laura", "link_label": "EXPLORE ICON" } },
+        "icon_margot": { "type": "icon_item", "settings": { "collection": "margot", "custom_title": "Margot", "link_label": "EXPLORE ICON" } },
+        "icon_riva": { "type": "icon_item", "settings": { "collection": "riva", "custom_title": "Riva", "link_label": "EXPLORE ICON" } },
+        "icon_roma": { "type": "icon_item", "settings": { "collection": "roma", "custom_title": "Roma", "link_label": "EXPLORE ICON" } },
+        "icon_sicily": { "type": "icon_item", "settings": { "collection": "sicily", "custom_title": "Sicily", "link_label": "EXPLORE ICON" } },
+        "icon_stacey": { "type": "icon_item", "settings": { "collection": "stacey", "custom_title": "Stacey", "link_label": "EXPLORE ICON" } },
+        "icon_trento": { "type": "icon_item", "settings": { "collection": "trento", "custom_title": "Trento", "link_label": "EXPLORE ICON" } },
+        "icon_valencia": { "type": "icon_item", "settings": { "collection": "valencia", "custom_title": "Valencia", "link_label": "EXPLORE ICON" } },
+        "icon_vellora": { "type": "icon_item", "settings": { "collection": "vellora", "custom_title": "Vellora", "link_label": "EXPLORE ICON" } }
+      },
+      "block_order": [
+        "icon_amara", "icon_cindy", "icon_como", "icon_elise", "icon_firenze",
+        "icon_laura", "icon_margot", "icon_riva", "icon_roma", "icon_sicily",
+        "icon_stacey", "icon_trento", "icon_valencia", "icon_vellora"
+      ],
+      "settings": {
+        "anchor_id": "women-collection-icons",
+        "eyebrow": "SHOP BY ICON",
+        "heading": "The Women's Icons",
+        "description": "Explore all 14 Women's Icons and preview every available colourway directly below.",
+        "columns_desktop": "3",
+        "columns_mobile": "2",
+        "image_ratio": "1 \/ 1",
+        "text_alignment": "left",
+        "show_product_count": true,
+        "show_color_options": true,
+        "max_color_swatches": 10,
+        "show_collection_description": true,
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "subnav",
+    "product-grid",
+    "women_icons"
+  ]
+}

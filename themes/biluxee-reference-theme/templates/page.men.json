@@ -1,0 +1,253 @@
+{
+  "sections": {
+    "icons_showcase": {
+      "type": "icons-showcase",
+      "blocks": {
+        "icon_palma": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "palma",
+            "custom_title": "Palma",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_bilbao": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "bilbao",
+            "custom_title": "Bilbao",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_lyon": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "lyon",
+            "custom_title": "Lyon",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_rioja": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "rioja",
+            "custom_title": "Rioja",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_sebastian": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "sebastian",
+            "custom_title": "Sebastian",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_canary": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "canary",
+            "custom_title": "Canary",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_cairo": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "cairo",
+            "custom_title": "Cairo",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_houston": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "houston",
+            "custom_title": "Houston",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_plymouth": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "plymouth",
+            "custom_title": "Plymouth",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_dallas": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "dallas",
+            "custom_title": "Dallas",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_casablanca": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "casablanca",
+            "custom_title": "Casablanca",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_athens": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "athens",
+            "custom_title": "Athens",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_milano": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "milano",
+            "custom_title": "Milano",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_vegas": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "vegas",
+            "custom_title": "Vegas",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_genoa": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "genoa",
+            "custom_title": "Genoa",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_porto": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "porto",
+            "custom_title": "Porto",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_toledo": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "toledo",
+            "custom_title": "Toledo",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_alicante": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "alicante",
+            "custom_title": "Alicante",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_granada": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "granada",
+            "custom_title": "Granada",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        },
+        "icon_madrid": {
+          "type": "icon_item",
+          "settings": {
+            "collection": "madrid",
+            "custom_title": "Madrid",
+            "custom_description": "",
+            "link_label": "EXPLORE ICON",
+            "custom_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "icon_palma",
+        "icon_bilbao",
+        "icon_lyon",
+        "icon_rioja",
+        "icon_sebastian",
+        "icon_canary",
+        "icon_cairo",
+        "icon_houston",
+        "icon_plymouth",
+        "icon_dallas",
+        "icon_casablanca",
+        "icon_athens",
+        "icon_milano",
+        "icon_vegas",
+        "icon_genoa",
+        "icon_porto",
+        "icon_toledo",
+        "icon_alicante",
+        "icon_granada",
+        "icon_madrid"
+      ],
+      "settings": {
+        "anchor_id": "men-icons",
+        "eyebrow": "THE MEN'S ARCHIVE",
+        "heading": "Men's Icons",
+        "description": "A curated showcase of our twenty defining menswear silhouettes, crafted with architectural precision and timeless artisanal elegance.",
+        "header_link_label": "SHOP ALL MEN",
+        "header_link_url": "shopify:\/\/collections\/men",
+        "columns_desktop": "3",
+        "columns_mobile": "2",
+        "image_ratio": "1 \/ 1",
+        "text_alignment": "left",
+        "show_product_count": true,
+        "show_color_options": true,
+        "max_color_swatches": 10,
+        "show_collection_description": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "icons_showcase"
+  ]
+}

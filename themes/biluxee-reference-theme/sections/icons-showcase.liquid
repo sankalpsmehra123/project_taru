@@ -1,0 +1,833 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .df-icons-header {
+    text-align: center;
+    max-width: 80rem;
+    margin: 0 auto 4.8rem;
+  }
+
+  .df-icons-header__eyebrow {
+    display: inline-block;
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #767676;
+    margin-bottom: 1.2rem;
+  }
+
+  .df-icons-header__title {
+    font-family: var(--df-font-serif, 'Playfair Display', Georgia, serif);
+    font-size: clamp(3.2rem, 5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    margin: 0 0 1.4rem;
+    color: rgb(var(--color-foreground));
+  }
+
+  .df-icons-header__description {
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.5rem;
+    line-height: 1.65;
+    color: #555555;
+    margin: 0;
+  }
+
+  .df-icons-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Mobile Layout */
+  @media screen and (max-width: 749px) {
+    .df-icons-grid--mobile-1 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.6rem;
+    }
+
+    .df-icons-grid--mobile-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.8rem;
+    }
+
+    .df-icons-grid--mobile-2 .df-icon-card__heading {
+      font-size: 1.65rem;
+    }
+
+    .df-icons-grid--mobile-2 .df-icon-card__count {
+      font-size: 1rem;
+    }
+
+    .df-icons-grid--mobile-2 .df-icon-card__caption {
+      font-size: 1.2rem;
+      line-height: 1.45;
+      margin-bottom: 0.8rem;
+    }
+
+    .df-icons-grid--mobile-2 .df-icon-card__link {
+      font-size: 1rem;
+    }
+
+    .df-icons-grid--mobile-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      gap: 1.8rem;
+      padding-bottom: 1.8rem;
+      scrollbar-width: none;
+    }
+
+    .df-icons-grid--mobile-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .df-icons-grid--mobile-carousel .df-icon-card {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+    }
+  }
+
+  /* Desktop Layout */
+  @media screen and (min-width: 750px) {
+    .df-icons-grid {
+      display: grid;
+    }
+
+    .df-icons-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3.6rem;
+    }
+
+    .df-icons-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3.2rem;
+    }
+
+    .df-icons-grid--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.6rem;
+    }
+  }
+
+  .df-icon-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .df-icon-card__media {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: #f6f5f0;
+    aspect-ratio: {{ section.settings.image_ratio }};
+    margin-bottom: 2rem;
+    text-decoration: none;
+  }
+
+  .df-icon-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .df-icon-card:hover .df-icon-card__media img {
+    transform: scale(1.03);
+  }
+
+  .df-icon-card__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f5f4ef;
+    color: #9c9a92;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .df-icon-card:hover .df-icon-card__placeholder {
+    transform: scale(1.02);
+  }
+
+  .df-icon-card__placeholder-icon {
+    width: 52px;
+    height: 52px;
+    opacity: 0.45;
+    margin-bottom: 1rem;
+  }
+
+  .df-icon-card__placeholder-text {
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.2rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .df-icon-card__body {
+    text-align: {{ section.settings.text_alignment }};
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .df-icon-card__count {
+    display: inline-block;
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #767676;
+    margin-bottom: 0.6rem;
+  }
+
+  .df-icon-card__heading {
+    font-family: var(--df-font-serif, 'Playfair Display', Georgia, serif);
+    font-size: clamp(1.9rem, 2.2vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.8rem;
+    color: rgb(var(--color-foreground));
+  }
+
+  .df-icon-card__caption {
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.35rem;
+    line-height: 1.6;
+    color: #666666;
+    margin: 0 0 1.4rem;
+  }
+
+  .df-icon-card__link {
+    display: inline-block;
+    align-self: {% if section.settings.text_alignment == 'center' %}center{% else %}flex-start{% endif %};
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgb(var(--color-foreground));
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.25rem;
+    margin-top: auto;
+    transition: opacity 0.2s ease;
+  }
+
+  .df-icon-card__link:hover {
+    opacity: 0.65;
+  }
+
+  .df-icon-card__swatches-wrap {
+    margin-bottom: 1.2rem;
+  }
+
+  .df-icon-card__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    {% if section.settings.text_alignment == 'center' %}
+      justify-content: center;
+    {% endif %}
+  }
+
+  .df-swatch-chip {
+    position: relative;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.2rem;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    background: #ffffff;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .df-swatch-chip:hover {
+    border-color: #000000;
+    transform: translateY(-1px);
+  }
+
+  .df-swatch-chip.is-active {
+    border-color: #000000;
+    box-shadow: inset 0 0 0 1px #000000;
+  }
+
+  .df-swatch-chip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .df-swatch-chip__fallback {
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #333333;
+  }
+
+  .df-swatch-more {
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #555555;
+    text-decoration: none;
+    padding: 0 0.4rem;
+    letter-spacing: 0.06em;
+  }
+
+  .df-swatch-more:hover {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  .df-icon-card__shade-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.65rem;
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.15rem;
+    color: #666666;
+    {% if section.settings.text_alignment == 'center' %}
+      justify-content: center;
+    {% endif %}
+  }
+
+  .df-icon-card__shade-link {
+    color: rgb(var(--color-foreground));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .df-icon-card__heading-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .df-icon-card__heading-link:hover {
+    opacity: 0.7;
+  }
+
+  .df-icons-header__cta {
+    display: inline-block;
+    margin-top: 1.8rem;
+    font-family: var(--df-font-sans, 'Instrument Sans', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgb(var(--color-foreground));
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.25rem;
+    transition: opacity 0.2s ease;
+  }
+
+  .df-icons-header__cta:hover {
+    opacity: 0.65;
+  }
+
+  @media screen and (max-width: 749px) {
+    .df-swatch-chip {
+      width: 2.6rem;
+      height: 2.6rem;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | escape }}"{% endif %}
+  class="color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+>
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.description != blank -%}
+      <div class="df-icons-header">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="df-icons-header__eyebrow">{{ section.settings.eyebrow | escape }}</div>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h1 class="df-icons-header__title">{{ section.settings.heading | escape }}</h1>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="df-icons-header__description">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.header_link_label != blank -%}
+          <a
+            {% if section.settings.header_link_url != blank %}
+              href="{{ section.settings.header_link_url }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+            class="df-icons-header__cta"
+          >
+            {{ section.settings.header_link_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="df-icons-grid df-icons-grid--{{ section.settings.columns_desktop }} df-icons-grid--mobile-{{ section.settings.columns_mobile }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign first_color_product = collection.products.first
+          assign card_image = block.settings.custom_image | default: collection.featured_image | default: first_color_product.featured_image
+          assign card_title = block.settings.custom_title | default: collection.title
+          assign card_link = block.settings.custom_link | default: collection.url
+          assign color_count = collection.products.size
+        -%}
+        <li
+          class="df-icon-card{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          data-icon-card
+          {{ block.shopify_attributes }}
+          {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+            style="--animation-order: {{ forloop.index }};"
+          {% endif %}
+        >
+          <a
+            {% if card_link != blank %}
+              href="{{ card_link }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+            class="df-icon-card__media"
+            data-icon-media-link
+            aria-label="{{ card_title | default: 'The Icon' | escape }}"
+          >
+            {%- if card_image != blank -%}
+              {{
+                card_image
+                | image_url: width: 1600
+                | image_tag:
+                  widths: '350, 500, 750, 1000, 1400, 1600',
+                  sizes: '(min-width: 990px) calc((100vw - 12rem) / 3), (min-width: 750px) calc((100vw - 8rem) / 2), 100vw',
+                  loading: 'lazy',
+                  data-icon-main-img: ''
+              }}
+            {%- else -%}
+              <div class="df-icon-card__placeholder">
+                <svg class="df-icon-card__placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 16l4-8 4 6 3-4 5 6H4z"></path>
+                  <circle cx="8" cy="9" r="1.5"></circle>
+                </svg>
+                <span class="df-icon-card__placeholder-text">{{ card_title | default: 'Select Collection' }}</span>
+              </div>
+            {%- endif -%}
+          </a>
+
+          <div class="df-icon-card__body">
+            {%- if section.settings.show_product_count and collection != blank and collection.all_products_count > 0 -%}
+              <span class="df-icon-card__count">
+                {{ collection.all_products_count }} {{ collection.all_products_count | pluralize: 'Color Option', 'Color Options' }}
+              </span>
+            {%- endif -%}
+
+            {%- if card_title != blank -%}
+              <h2 class="df-icon-card__heading">
+                {%- if card_link != blank -%}
+                  <a href="{{ card_link }}" class="df-icon-card__heading-link">{{ card_title | escape }}</a>
+                {%- else -%}
+                  {{ card_title | escape }}
+                {%- endif -%}
+              </h2>
+            {%- endif -%}
+
+            {%- if section.settings.show_color_options and collection != blank and color_count > 0 -%}
+              {%- liquid
+                assign max_swatches = section.settings.max_color_swatches | default: 10
+                assign first_shade = ''
+              -%}
+              <div class="df-icon-card__swatches-wrap">
+                <div class="df-icon-card__swatches" role="group" aria-label="{{ card_title | escape }} color options">
+                  {%- for icon_product in collection.products limit: max_swatches -%}
+                    {%- liquid
+                      assign shade_name = icon_product.metafields.custom.color_name.value | default: icon_product.metafields.custom.shade.value
+                      if shade_name == blank
+                        if icon_product.title contains ','
+                          assign shade_name = icon_product.title | split: ',' | last | strip
+                        elsif icon_product.title contains ' - '
+                          assign shade_name = icon_product.title | split: ' - ' | last | strip
+                        else
+                          assign col_title_down = collection.title | downcase
+                          assign prod_title_down = icon_product.title | downcase
+                          if col_title_down != blank and prod_title_down contains col_title_down
+                            assign shade_name = icon_product.title | remove_first: collection.title | strip
+                          endif
+                          if shade_name == blank
+                            assign shade_name = icon_product.title
+                          endif
+                        endif
+                      endif
+                      if forloop.first
+                        assign first_shade = shade_name
+                        assign first_url = icon_product.url
+                      endif
+                    -%}
+                    <button
+                      type="button"
+                      class="df-swatch-chip{% if forloop.first %} is-active{% endif %}"
+                      title="{{ shade_name | escape }}"
+                      aria-label="{{ card_title | escape }} — {{ shade_name | escape }}"
+                      aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                      data-icon-swatch
+                      data-image-src="{%- if icon_product.featured_image != blank -%}{{ icon_product.featured_image | image_url: width: 1200 }}{%- endif -%}"
+                      data-product-url="{{ icon_product.url }}"
+                      data-shade-name="{{ shade_name | escape }}"
+                    >
+                      {%- if icon_product.featured_image != blank -%}
+                        {{
+                          icon_product.featured_image
+                          | image_url: width: 120
+                          | image_tag: widths: '60, 120', sizes: '36px', loading: 'lazy', alt: shade_name
+                        }}
+                      {%- else -%}
+                        <span class="df-swatch-chip__fallback">{{ shade_name | slice: 0, 2 }}</span>
+                      {%- endif -%}
+                    </button>
+                  {%- endfor -%}
+                  {%- if color_count > max_swatches and collection.url != blank -%}
+                    {%- assign extra_count = color_count | minus: max_swatches -%}
+                    <a href="{{ collection.url }}" class="df-swatch-more">+{{ extra_count }}</a>
+                  {%- endif -%}
+                </div>
+                {%- if first_shade != blank -%}
+                  <div class="df-icon-card__shade-row">
+                    <span>Shade: <strong data-icon-active-shade>{{ first_shade | escape }}</strong></span>
+                    {%- if first_url != blank -%}
+                      <a href="{{ first_url }}" class="df-icon-card__shade-link" data-icon-shade-link>View Shade</a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+            {%- if block.settings.custom_description != blank -%}
+              <div class="df-icon-card__caption rte">{{ block.settings.custom_description }}</div>
+            {%- elsif collection.description != blank and section.settings.show_collection_description -%}
+              <div class="df-icon-card__caption rte">{{ collection.description | strip_html | truncatewords: 16 }}</div>
+            {%- endif -%}
+
+            {%- if block.settings.link_label != blank -%}
+              <a
+                {% if card_link != blank %}
+                  href="{{ card_link }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+                class="df-icon-card__link"
+              >
+                {{ block.settings.link_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{%- if section.settings.show_color_options -%}
+  <script>
+    (function () {
+      const sectionEl = document.getElementById('shopify-section-{{ section.id }}');
+      if (!sectionEl) return;
+
+      sectionEl.addEventListener('click', function (event) {
+        const btn = event.target.closest('[data-icon-swatch]');
+        if (!btn) return;
+
+        const card = btn.closest('[data-icon-card]');
+        if (!card) return;
+
+        const isAlreadyActive = btn.classList.contains('is-active');
+        const productUrl = btn.getAttribute('data-product-url');
+        if (isAlreadyActive && productUrl) {
+          window.location.href = productUrl;
+          return;
+        }
+
+        const imgSrc = btn.getAttribute('data-image-src');
+        const shadeName = btn.getAttribute('data-shade-name');
+        const mainImg = card.querySelector('.df-icon-card__media img');
+        const mediaLink = card.querySelector('[data-icon-media-link]');
+        const shadeLabel = card.querySelector('[data-icon-active-shade]');
+        const shadeLink = card.querySelector('[data-icon-shade-link]');
+
+        card.querySelectorAll('[data-icon-swatch]').forEach((el) => {
+          el.classList.remove('is-active');
+          el.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        if (mainImg && imgSrc) {
+          mainImg.removeAttribute('srcset');
+          mainImg.src = imgSrc;
+        }
+        if (mediaLink && productUrl) {
+          mediaLink.href = productUrl;
+        }
+        if (shadeLabel && shadeName) {
+          shadeLabel.textContent = shadeName;
+        }
+        if (shadeLink && productUrl) {
+          shadeLink.href = productUrl;
+        }
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Icons Showcase Grid",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 36,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Optional anchor ID (e.g. men-icons)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow / Subheading",
+      "default": "THE BILUXEE ARCHIVE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Icons"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Introduction description",
+      "default": "A curated showcase of our most defining silhouettes, crafted with architectural precision and timeless artisanal elegance."
+    },
+    {
+      "type": "text",
+      "id": "header_link_label",
+      "label": "Optional header link label"
+    },
+    {
+      "type": "url",
+      "id": "header_link_url",
+      "label": "Optional header link URL"
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "2", "label": "2 columns" },
+        { "value": "3", "label": "3 columns (Recommended)" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile layout",
+      "options": [
+        { "value": "1", "label": "1 column (Stacked)" },
+        { "value": "2", "label": "2 columns (Grid)" },
+        { "value": "carousel", "label": "Horizontal Carousel" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image aspect ratio",
+      "options": [
+        { "value": "4 / 5", "label": "Portrait (4:5 - Recommended)" },
+        { "value": "3 / 4", "label": "Editorial Portrait (3:4)" },
+        { "value": "1 / 1", "label": "Square (1:1)" },
+        { "value": "2 / 3", "label": "Tall Portrait (2:3)" }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "label": "Show color option count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_color_options",
+      "label": "Show interactive color option swatches",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_color_swatches",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "label": "Max color swatches per Icon card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show collection excerpt description",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon_item",
+      "name": "Icon Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Pick Collection / Icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image Override",
+          "info": "Leave blank to use the collection's featured image"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Title Override",
+          "info": "Leave blank to use the collection's title"
+        },
+        {
+          "type": "richtext",
+          "id": "custom_description",
+          "label": "Custom Description Override",
+          "info": "Leave blank to use the collection's description"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Button label",
+          "default": "EXPLORE ICON"
+        },
+        {
+          "type": "url",
+          "id": "custom_link",
+          "label": "Custom Link Override",
+          "info": "Leave blank to link directly to the collection page"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icons Showcase Grid",
+      "settings": {
+        "columns_desktop": "3",
+        "columns_mobile": "2",
+        "image_ratio": "4 / 5",
+        "text_alignment": "left"
+      },
+      "blocks": [
+        {
+          "type": "icon_item",
+          "settings": {
+            "link_label": "EXPLORE ICON"
+          }
+        },
+        {
+          "type": "icon_item",
+          "settings": {
+            "link_label": "EXPLORE ICON"
+          }
+        },
+        {
+          "type": "icon_item",
+          "settings": {
+            "link_label": "EXPLORE ICON"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

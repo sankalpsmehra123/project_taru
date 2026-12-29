@@ -1,0 +1,1073 @@
+{%- liquid
+  assign enable_autoplay = section.settings.enable_autoplay
+  assign autoplay_interval = section.settings.autoplay_interval | default: 2500
+  assign transition_style = section.settings.transition_style | default: 'slide'
+  assign show_dots = section.settings.show_dots
+  assign pause_on_hover = section.settings.pause_on_hover
+-%}
+
+{%- style -%}
+  .df-dual-banner-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    --df-carousel-duration: {{ autoplay_interval }}ms;
+  }
+
+  @media screen and (min-width: 750px) {
+    .df-dual-banner-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: {{ section.settings.gap }}px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .df-dual-banner-{{ section.id }} .df-dual-banner__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__panel {
+    position: relative;
+    overflow: hidden;
+    background-color: #EEE8DA;
+    aspect-ratio: {{ section.settings.aspect_ratio }};
+    min-height: 44rem;
+  }
+
+  @media screen and (min-width: 990px) {
+    .df-dual-banner-{{ section.id }} .df-dual-banner__panel {
+      min-height: 54rem;
+    }
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Slide Track */
+  .df-dual-banner-{{ section.id }} .df-dual-banner__track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__panel[data-transition="slide"] .df-dual-banner__track {
+    display: flex;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__panel[data-transition="slide"] .df-dual-banner__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  /* Fade Track */
+  .df-dual-banner-{{ section.id }} .df-dual-banner__panel[data-transition="fade"] .df-dual-banner__slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+    pointer-events: none;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__panel[data-transition="fade"] .df-dual-banner__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__media-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__scrim {
+    {%- assign text_brightness = section.settings.text_color | color_brightness -%}
+    content: '';
+    position: absolute;
+    inset: 0;
+    {%- if text_brightness < 128 -%}
+      background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(255, 255, 255, {{ section.settings.overlay_opacity | divided_by: 100.0 }}) 38%,
+        rgba(255, 255, 255, 0) 75%
+      );
+    {%- else -%}
+      background: linear-gradient(
+        to top,
+        rgba(30, 51, 38, {{ section.settings.overlay_opacity | divided_by: 100.0 }}) 0%,
+        rgba(30, 51, 38, {{ section.settings.overlay_opacity | times: 0.4 | divided_by: 100.0 }}) 48%,
+        rgba(30, 51, 38, 0) 100%
+      );
+    {%- endif -%}
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__media-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__panel:hover .df-dual-banner__slide.is-active .df-dual-banner__media-link img {
+    transform: scale(1.03);
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__mobile-img {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .df-dual-banner-{{ section.id }} .df-dual-banner__has-mobile .df-dual-banner__desktop-img {
+      display: none;
+    }
+
+    .df-dual-banner-{{ section.id }} .df-dual-banner__has-mobile .df-dual-banner__mobile-img {
+      display: block;
+    }
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(145deg, #d8d3cb 0%, #bfb8ad 100%);
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__placeholder--2 {
+    background: linear-gradient(145deg, #c9c3b8 0%, #a69f93 100%);
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__placeholder--3 {
+    background: linear-gradient(145deg, #bbb4a8 0%, #928b7f 100%);
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__placeholder .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    fill: rgba(0, 0, 0, 0.14);
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__placeholder-badge {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-family: var(--df-font-sans, 'Jost', sans-serif);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(0, 0, 0, 0.25);
+    padding: 0.5rem 1rem;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    padding: clamp(2.4rem, 4vw, 4.8rem);
+    color: {{ section.settings.text_color }};
+    pointer-events: none;
+    text-align: left;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__inner {
+    max-width: 44rem;
+    pointer-events: auto;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__eyebrow {
+    font-family: var(--df-font-sans, 'Jost', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0 0 0.8rem;
+    color: {{ section.settings.text_color }};
+    opacity: 0.92;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__heading {
+    font-family: var(--df-font-serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(2.8rem, 3.6vw, 4.4rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 0.02em;
+    margin: 0 0 1rem;
+    color: {{ section.settings.text_color }};
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__description {
+    font-family: var(--df-font-sans, 'Jost', sans-serif);
+    font-size: 1.35rem;
+    line-height: 1.55;
+    margin: 0 0 1.8rem;
+    color: {{ section.settings.text_color }};
+    opacity: 0.9;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.4rem 2.6rem;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__link {
+    display: inline-block;
+    font-family: var(--df-font-sans, 'Jost', sans-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: {{ section.settings.text_color }};
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.3rem;
+    transition: opacity 0.25s ease;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__link:hover {
+    opacity: 0.72;
+  }
+
+  /* Minimalist Carousel Progress Dots */
+  .df-dual-banner-{{ section.id }} .df-dual-banner__dots {
+    position: absolute;
+    right: clamp(2rem, 3.5vw, 4rem);
+    bottom: clamp(2.4rem, 4vw, 4.8rem);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__dot {
+    position: relative;
+    width: 2.8rem;
+    height: 2px;
+    padding: 0;
+    border: 0;
+    background: rgba(255, 255, 255, 0.38);
+    cursor: pointer;
+    overflow: hidden;
+    transition: background-color 0.25s ease;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__dot::before {
+    content: '';
+    position: absolute;
+    inset: -1rem 0;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: {{ section.settings.text_color }};
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__dot.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__panel[data-autoplay="true"]:not(.is-paused) .df-dual-banner__dot.is-active::after {
+    animation: dfDualBannerProgress-{{ section.id }} var(--df-carousel-duration) linear forwards;
+  }
+
+  .df-dual-banner-{{ section.id }} .df-dual-banner__panel[data-autoplay="true"].is-paused .df-dual-banner__dot.is-active::after {
+    animation-play-state: paused;
+  }
+
+  @keyframes dfDualBannerProgress-{{ section.id }} {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .df-dual-banner-{{ section.id }} .df-dual-banner__track,
+    .df-dual-banner-{{ section.id }} .df-dual-banner__slide {
+      transition: none !important;
+    }
+
+    .df-dual-banner-{{ section.id }} .df-dual-banner__dot.is-active::after {
+      animation: none !important;
+      transform: scaleX(1);
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="DualBanner-{{ section.id }}"
+  class="df-dual-banner df-dual-banner-{{ section.id }} color-{{ section.settings.color_scheme }} gradient{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+  data-section-id="{{ section.id }}"
+>
+  <div class="{% unless section.settings.full_width %}page-width{% endunless %}">
+    <ul class="df-dual-banner__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign slide_1_img = block.settings.image
+          assign slide_2_img = block.settings.image_2
+          assign slide_3_img = block.settings.image_3
+
+          assign real_slide_count = 0
+          if slide_1_img != blank
+            assign real_slide_count = real_slide_count | plus: 1
+          endif
+          if slide_2_img != blank
+            assign real_slide_count = real_slide_count | plus: 1
+          endif
+          if slide_3_img != blank
+            assign real_slide_count = real_slide_count | plus: 1
+          endif
+
+          assign use_placeholders = false
+          if real_slide_count == 0
+            assign use_placeholders = true
+            assign total_slides = 3
+          else
+            assign total_slides = real_slide_count
+          endif
+
+          assign panel_heading = block.settings.heading | default: 'Collection'
+        -%}
+        <li
+          class="df-dual-banner__panel{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          data-dual-carousel
+          data-block-id="{{ block.id }}"
+          data-slide-count="{{ total_slides }}"
+          data-autoplay="{% if enable_autoplay and total_slides > 1 %}true{% else %}false{% endif %}"
+          data-interval="{{ autoplay_interval }}"
+          data-transition="{{ transition_style }}"
+          data-pause-on-hover="{{ pause_on_hover }}"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="{{ panel_heading | escape }} showcase"
+          {{ block.shopify_attributes }}
+          {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+            style="--animation-order: {{ forloop.index }};"
+          {% endif %}
+        >
+          <div class="df-dual-banner__viewport">
+            <ul class="df-dual-banner__track" data-carousel-track role="list">
+              {%- if use_placeholders -%}
+                {%- for p_idx in (1..3) -%}
+                  {%- assign placeholder_name = 'lifestyle-1' -%}
+                  {%- if p_idx == 2 -%}
+                    {%- assign placeholder_name = 'lifestyle-2' -%}
+                  {%- elsif p_idx == 3 -%}
+                    {%- assign placeholder_name = 'collection-1' -%}
+                  {%- endif -%}
+                  <li
+                    class="df-dual-banner__slide{% if forloop.first %} is-active{% endif %}"
+                    data-carousel-slide
+                    data-slide-index="{{ forloop.index0 }}"
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="{{ panel_heading | escape }} slide {{ p_idx }} of 3"
+                    aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+                  >
+                    <a
+                      {% if block.settings.link_url != blank %}
+                        href="{{ block.settings.link_url }}"
+                      {% else %}
+                        role="link" aria-disabled="true"
+                      {% endif %}
+                      class="df-dual-banner__media-link"
+                      aria-label="{{ panel_heading | escape }} — Slide {{ p_idx }}"
+                    >
+                      <div class="df-dual-banner__placeholder df-dual-banner__placeholder--{{ p_idx }}">
+                        {{ placeholder_name | placeholder_svg_tag: 'placeholder-svg' }}
+                        <span class="df-dual-banner__placeholder-badge">
+                          {{ panel_heading | escape }} · {{ p_idx }}/3
+                        </span>
+                      </div>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign rendered_idx = 0 -%}
+                {%- for slot in (1..3) -%}
+                  {%- liquid
+                    if slot == 1
+                      assign s_img = block.settings.image
+                      assign s_mobile_img = block.settings.mobile_image
+                      assign s_url = block.settings.link_url
+                    elsif slot == 2
+                      assign s_img = block.settings.image_2
+                      assign s_mobile_img = block.settings.mobile_image_2
+                      assign s_url = block.settings.link_url_2 | default: block.settings.link_url
+                    else
+                      assign s_img = block.settings.image_3
+                      assign s_mobile_img = block.settings.mobile_image_3
+                      assign s_url = block.settings.link_url_3 | default: block.settings.link_url
+                    endif
+                  -%}
+                  {%- if s_img != blank -%}
+                    <li
+                      class="df-dual-banner__slide{% if s_mobile_img != blank %} df-dual-banner__has-mobile{% endif %}{% if rendered_idx == 0 %} is-active{% endif %}"
+                      data-carousel-slide
+                      data-slide-index="{{ rendered_idx }}"
+                      role="group"
+                      aria-roledescription="slide"
+                      aria-label="{{ panel_heading | escape }} slide {{ rendered_idx | plus: 1 }} of {{ total_slides }}"
+                      aria-hidden="{% if rendered_idx == 0 %}false{% else %}true{% endif %}"
+                    >
+                      <a
+                        {% if s_url != blank %}
+                          href="{{ s_url }}"
+                        {% else %}
+                          role="link" aria-disabled="true"
+                        {% endif %}
+                        class="df-dual-banner__media-link"
+                        aria-label="{{ s_img.alt | default: panel_heading | escape }}"
+                      >
+                        {{
+                          s_img
+                          | image_url: width: 2200
+                          | image_tag:
+                            class: 'df-dual-banner__desktop-img',
+                            widths: '550, 750, 1100, 1500, 1800, 2200',
+                            sizes: '(min-width: 750px) 50vw, 100vw',
+                            loading: 'lazy',
+                            data-carousel-img: ''
+                        }}
+                        {%- if s_mobile_img != blank -%}
+                          {{
+                            s_mobile_img
+                            | image_url: width: 1200
+                            | image_tag:
+                              class: 'df-dual-banner__mobile-img',
+                              widths: '375, 550, 750, 1000, 1200',
+                              sizes: '100vw',
+                              loading: 'lazy',
+                              data-carousel-img: ''
+                          }}
+                        {%- endif -%}
+                      </a>
+                    </li>
+                    {%- assign rendered_idx = rendered_idx | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+            <div class="df-dual-banner__scrim" aria-hidden="true"></div>
+          </div>
+
+          <div class="df-dual-banner__content">
+            <div class="df-dual-banner__inner">
+              {%- if block.settings.eyebrow != blank -%}
+                <p class="df-dual-banner__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.heading != blank -%}
+                <h2 class="df-dual-banner__heading">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <p class="df-dual-banner__description">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank or block.settings.secondary_link_label != blank -%}
+                <div class="df-dual-banner__actions">
+                  {%- if block.settings.link_label != blank -%}
+                    <a
+                      {% if block.settings.link_url != blank %}
+                        href="{{ block.settings.link_url }}"
+                      {% else %}
+                        role="link" aria-disabled="true"
+                      {% endif %}
+                      class="df-dual-banner__link"
+                    >
+                      {{ block.settings.link_label | escape }}
+                    </a>
+                  {%- endif -%}
+                  {%- if block.settings.secondary_link_label != blank -%}
+                    <a
+                      {% if block.settings.secondary_link_url != blank %}
+                        href="{{ block.settings.secondary_link_url }}"
+                      {% else %}
+                        role="link" aria-disabled="true"
+                      {% endif %}
+                      class="df-dual-banner__link"
+                    >
+                      {{ block.settings.secondary_link_label | escape }}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- if show_dots and total_slides > 1 -%}
+            <div class="df-dual-banner__dots" role="tablist" aria-label="{{ panel_heading | escape }} slides">
+              {%- for i in (1..total_slides) -%}
+                <button
+                  type="button"
+                  class="df-dual-banner__dot{% if forloop.first %} is-active{% endif %}"
+                  data-carousel-dot
+                  data-slide-to="{{ forloop.index0 }}"
+                  role="tab"
+                  aria-label="Go to {{ panel_heading | escape }} slide {{ i }} of {{ total_slides }}"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                ></button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const SECTION_ID = '{{ section.id }}';
+    const controllers = new Map();
+
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const preloadPanelImages = (panel) => {
+      panel.querySelectorAll('img[data-carousel-img]').forEach((img) => {
+        if (img.loading === 'lazy') {
+          img.loading = 'eager';
+        }
+      });
+    };
+
+    const initPanel = (panel) => {
+      if (controllers.has(panel)) {
+        controllers.get(panel).destroy();
+        controllers.delete(panel);
+      }
+
+      const slides = Array.from(panel.querySelectorAll('[data-carousel-slide]'));
+      const track = panel.querySelector('[data-carousel-track]');
+      const dots = Array.from(panel.querySelectorAll('[data-carousel-dot]'));
+      const count = slides.length;
+      if (count <= 1) return;
+
+      const transition = panel.dataset.transition || 'slide';
+      const intervalMs = Math.max(1000, parseInt(panel.dataset.interval || '2500', 10));
+      const autoplayEnabled = panel.dataset.autoplay === 'true' && !prefersReducedMotion();
+      const pauseOnHover = panel.dataset.pauseOnHover === 'true';
+
+      let currentIndex = 0;
+      let timerId = null;
+      let isPaused = false;
+      let isTouchDragging = false;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      const restartDotAnimation = () => {
+        if (!autoplayEnabled) return;
+        const activeDot = dots[currentIndex];
+        if (!activeDot) return;
+        activeDot.classList.remove('is-active');
+        void activeDot.offsetWidth;
+        activeDot.classList.add('is-active');
+      };
+
+      const render = (index, restartAnim = false) => {
+        currentIndex = ((index % count) + count) % count;
+
+        if (transition === 'slide' && track) {
+          track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+        }
+
+        slides.forEach((slide, idx) => {
+          const active = idx === currentIndex;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+
+        dots.forEach((dot, idx) => {
+          const active = idx === currentIndex;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (restartAnim) {
+          restartDotAnimation();
+        }
+      };
+
+      const stopTimer = () => {
+        if (timerId !== null) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+      };
+
+      const startTimer = () => {
+        stopTimer();
+        if (!autoplayEnabled || isPaused || document.hidden) return;
+        timerId = window.setInterval(() => {
+          if (!isPaused && !document.hidden) {
+            render(currentIndex + 1, true);
+          }
+        }, intervalMs);
+      };
+
+      const setPaused = (paused) => {
+        isPaused = paused;
+        panel.classList.toggle('is-paused', paused);
+        if (paused) {
+          stopTimer();
+        } else {
+          startTimer();
+        }
+      };
+
+      const onDotClick = (event) => {
+        const dot = event.target.closest('[data-carousel-dot]');
+        if (!dot) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const targetIndex = parseInt(dot.dataset.slideTo || '0', 10);
+        if (Number.isNaN(targetIndex)) return;
+        preloadPanelImages(panel);
+        render(targetIndex, true);
+        startTimer();
+      };
+
+      const onMouseEnter = () => {
+        if (pauseOnHover) setPaused(true);
+      };
+      const onMouseLeave = () => {
+        if (pauseOnHover) setPaused(false);
+      };
+      const onFocusIn = () => {
+        if (pauseOnHover) setPaused(true);
+      };
+      const onFocusOut = (event) => {
+        if (pauseOnHover && !panel.contains(event.relatedTarget)) {
+          setPaused(false);
+        }
+      };
+
+      const onTouchStart = (event) => {
+        if (!event.touches || event.touches.length !== 1) return;
+        isTouchDragging = true;
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+        preloadPanelImages(panel);
+      };
+
+      const onTouchEnd = (event) => {
+        if (!isTouchDragging || !event.changedTouches || !event.changedTouches.length) return;
+        isTouchDragging = false;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          render(currentIndex + (dx < 0 ? 1 : -1), true);
+          startTimer();
+        }
+      };
+
+      const onVisibilityChange = () => {
+        if (document.hidden) {
+          stopTimer();
+        } else if (!isPaused) {
+          startTimer();
+        }
+      };
+
+      let observer = null;
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                preloadPanelImages(panel);
+                observer.disconnect();
+              }
+            });
+          },
+          { rootMargin: '300px 0px' }
+        );
+        observer.observe(panel);
+      } else {
+        preloadPanelImages(panel);
+      }
+
+      panel.addEventListener('click', onDotClick);
+      panel.addEventListener('mouseenter', onMouseEnter);
+      panel.addEventListener('mouseleave', onMouseLeave);
+      panel.addEventListener('focusin', onFocusIn);
+      panel.addEventListener('focusout', onFocusOut);
+      panel.addEventListener('touchstart', onTouchStart, { passive: true });
+      panel.addEventListener('touchend', onTouchEnd, { passive: true });
+      document.addEventListener('visibilitychange', onVisibilityChange);
+
+      render(0, true);
+      startTimer();
+
+      controllers.set(panel, {
+        pause: () => setPaused(true),
+        resume: () => setPaused(false),
+        destroy: () => {
+          stopTimer();
+          if (observer) observer.disconnect();
+          panel.removeEventListener('click', onDotClick);
+          panel.removeEventListener('mouseenter', onMouseEnter);
+          panel.removeEventListener('mouseleave', onMouseLeave);
+          panel.removeEventListener('focusin', onFocusIn);
+          panel.removeEventListener('focusout', onFocusOut);
+          panel.removeEventListener('touchstart', onTouchStart);
+          panel.removeEventListener('touchend', onTouchEnd);
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+        },
+      });
+    };
+
+    const initSection = (root = document) => {
+      const sectionEl =
+        root.id === `DualBanner-${SECTION_ID}`
+          ? root
+          : root.querySelector(`#DualBanner-${SECTION_ID}`);
+      if (!sectionEl) return;
+      sectionEl.querySelectorAll('[data-dual-carousel]').forEach(initPanel);
+    };
+
+    const destroySection = (root = document) => {
+      const sectionEl =
+        root.id === `DualBanner-${SECTION_ID}`
+          ? root
+          : root.querySelector(`#DualBanner-${SECTION_ID}`);
+      if (!sectionEl) return;
+      sectionEl.querySelectorAll('[data-dual-carousel]').forEach((panel) => {
+        if (controllers.has(panel)) {
+          controllers.get(panel).destroy();
+          controllers.delete(panel);
+        }
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => initSection(document), { once: true });
+    } else {
+      initSection(document);
+    }
+
+    document.addEventListener('shopify:section:load', (event) => initSection(event.target));
+    document.addEventListener('shopify:section:unload', (event) => destroySection(event.target));
+    document.addEventListener('shopify:block:select', (event) => {
+      const panel = event.target.closest?.('[data-dual-carousel]') || event.target.querySelector?.('[data-dual-carousel]');
+      if (panel && controllers.has(panel)) controllers.get(panel).pause();
+    });
+    document.addEventListener('shopify:block:deselect', (event) => {
+      const panel = event.target.closest?.('[data-dual-carousel]') || event.target.querySelector?.('[data-dual-carousel]');
+      if (panel && controllers.has(panel)) controllers.get(panel).resume();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Dual Editorial Banner",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full-bleed edge-to-edge width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 0,
+      "max": 32,
+      "step": 4,
+      "unit": "px",
+      "label": "Space between panels",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Panel aspect ratio",
+      "options": [
+        { "value": "1 / 1", "label": "Square (1:1)" },
+        { "value": "5 / 6", "label": "Editorial (5:6)" },
+        { "value": "4 / 5", "label": "Portrait (4:5)" },
+        { "value": "3 / 4", "label": "Tall Portrait (3:4)" }
+      ],
+      "default": "5 / 6",
+      "info": "Recommended poster resolution for Editorial (5:6): 1500 × 1800 px (desktop) and 1000 × 1200 px (mobile)."
+    },
+    {
+      "type": "header",
+      "content": "Carousel settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Auto-rotate slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "min": 1500,
+      "max": 8000,
+      "step": 500,
+      "unit": "ms",
+      "label": "Slide interval (2500 ms = 2.5s)",
+      "default": 2500
+    },
+    {
+      "type": "select",
+      "id": "transition_style",
+      "label": "Transition style",
+      "options": [
+        { "value": "slide", "label": "Slide" },
+        { "value": "fade", "label": "Fade" }
+      ],
+      "default": "slide"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show slide indicator bars",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause carousel on hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Style & spacing"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Bottom gradient scrim strength",
+      "default": 75
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Overlay text color",
+      "default": "#1E3326"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner_panel",
+      "name": "Banner Panel (3 Slides)",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Slide 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop image — Slide 1",
+          "info": "Recommended: 1500 × 1800 px (5:6 ratio)"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image — Slide 1 (optional)",
+          "info": "Recommended: 1000 × 1200 px (5:6 ratio)"
+        },
+        {
+          "type": "header",
+          "content": "Slide 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Desktop image — Slide 2",
+          "info": "Recommended: 1500 × 1800 px (5:6 ratio)"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image_2",
+          "label": "Mobile image — Slide 2 (optional)",
+          "info": "Recommended: 1000 × 1200 px (5:6 ratio)"
+        },
+        {
+          "type": "url",
+          "id": "link_url_2",
+          "label": "Link URL — Slide 2 (optional)",
+          "info": "Leave blank to use the primary link URL below."
+        },
+        {
+          "type": "header",
+          "content": "Slide 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Desktop image — Slide 3",
+          "info": "Recommended: 1500 × 1800 px (5:6 ratio)"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image_3",
+          "label": "Mobile image — Slide 3 (optional)",
+          "info": "Recommended: 1000 × 1200 px (5:6 ratio)"
+        },
+        {
+          "type": "url",
+          "id": "link_url_3",
+          "label": "Link URL — Slide 3 (optional)",
+          "info": "Leave blank to use the primary link URL below."
+        },
+        {
+          "type": "header",
+          "content": "Panel copy & links"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "F/W 26 COLLECTION"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Men"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Architectural silhouettes crafted with enduring structure and refined detailing."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Primary link label",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Primary link URL"
+        },
+        {
+          "type": "text",
+          "id": "secondary_link_label",
+          "label": "Secondary link label (optional)"
+        },
+        {
+          "type": "url",
+          "id": "secondary_link_url",
+          "label": "Secondary link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dual Editorial Banner",
+      "blocks": [
+        {
+          "type": "banner_panel",
+          "settings": {
+            "eyebrow": "F/W 26 COLLECTION",
+            "heading": "Men",
+            "description": "Architectural silhouettes crafted with enduring structure and refined detailing.",
+            "link_label": "SHOP NOW"
+          }
+        },
+        {
+          "type": "banner_panel",
+          "settings": {
+            "eyebrow": "F/W 26 COLLECTION",
+            "heading": "Women",
+            "description": "Signature sculpted heels, boots, and flats designed with effortless poise.",
+            "link_label": "SHOP NOW"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
